@@ -121,30 +121,30 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 
 <script>
 {
-const D='https://drive.google.com/uc?export=download&id=';
-const FOLDER='https://drive.google.com/drive/folders/12YmR7SWvldlvuQujYC4zirE5Qx1uyf8A';
+const D='planillas/';
+const FOLDER='https://github.com/Material-para-tecnicatura/Excel-logistica/tree/main/planillas';
 const F={
-ej2:['Gestión de inventario (27/08)','1ozqeDcdg20odaIIWQPvkdTVE4E41ivqO'],
-ej3:['Stock y proveedores (03/09)','11NhUMuo2XQdi97ldn2gsWRdGHrqKIncO'],
-ej5:['Libros vendidos (01/10)','1oWaf9AT5OXXsd_q0HyJ9KrAAgIQ4hHkC'],
-ej6:['Distribuidora de alimentos (08/10)','1bcbP4uLAdM3zqeq3ww6VSoX5VxpRV5qw'],
-iva:['Ejemplo · IVA y monedas','1FyK4sF0LOYaiufuXRUlLS9eC8m0-dgpH'],
-bar:['Barraca de materiales, refuerzo (06/10)','1Wo05heMd6i07T-_-Q5EyOW4kZCk4Zt4u'],
-fil:['Filtros avanzados · Práctica','1eV0m4exl4r_Jr1hzO_cP1Ualx_SooiWh'],
-fia:['Ejemplo · Fiambrería y subtotales','1hUH3T6uP3NAHT46HrRUHyHb3W6aJxTaA'],
-td:['Ejemplos de tablas dinámicas','1QgomEZXQD9cbpJVq7lWo0qPVcwLbkRQ_'],
-hip:['Ejercicio de hipótesis','1qoNegBx9o7G2NvbiJ-Z1codAr4N84QSl'],
-bos:['Ejemplos · Buscar objetivo y Solver','1Hw7zirLcReN4SO6La3QIOJBQTrmK8T8J'],
-frm:['Ejercicio de formularios','1vExBEuYRf2JHvFRumSyxLlj99QBhgDAl'],
-mac:['Práctica de macros (05/11)','1m0mvKs8kNCzCwpq7BImiyPzcj7MaX0ey'],
-mcc:['Práctica de macros · versión de clase (05/11)','1JAB2E0obAF8LiskGKxgxFJTrgQFXJHTv'],
-mcx:['Macros · libro de ejemplos','1ht12sOwu2gqOiPF9BWQtLeWjvGQpLjtw'],
-cas:['Caso práctico · Stock obsoleto','1EOW4nI7ggL0mnHReYIM2IHeqOqMarhdS'],
-e1:['Escrito 1 · Envíos','1OBZeO01H4MFTFxmDOzgVurNszEqrmx7U'],
-ef:['Escrito final · archivo de datos','1BpPnGn9tha6cW0taTMhzs-Ix3LnYvQMD'],
-er:['Escrito revancha · archivo de datos','1SQBSdcc2qVPbIV9oYIS8oixBvClDv8Ji'],
-rep:['Repaso · base de ventas','1eDQG_IeD0lr3kCe2hFQ1aB61m9jUV_tI'],
-t0:['Tarea 0 · Lista de cotejo (13/08)','13KCRrxj1lJlsC1mBenCqmIRKdwGuPHWi']
+ej2:['Gestión de inventario (27/08)','gestion-de-inventario-27-08.xlsx'],
+ej3:['Stock y proveedores (03/09)','stock-y-proveedores-03-09.xlsx'],
+ej5:['Libros vendidos (01/10)','libros-vendidos-01-10.xlsx'],
+ej6:['Distribuidora de alimentos (08/10)','distribuidora-de-alimentos-08-10.xlsx'],
+iva:['Ejemplo · IVA y monedas','ejemplo-iva-y-monedas.xlsx'],
+bar:['Barraca de materiales, refuerzo (06/10)','barraca-refuerzo-06-10.xlsx'],
+fil:['Filtros avanzados · Práctica','filtros-avanzados-practica.xlsx'],
+fia:['Ejemplo · Fiambrería y subtotales','ejemplo-fiambreria-subtotales.xlsx'],
+td:['Ejemplos de tablas dinámicas','ejemplos-tablas-dinamicas.xlsx'],
+hip:['Ejercicio de hipótesis','ejercicio-hipotesis.xlsx'],
+bos:['Ejemplos · Buscar objetivo y Solver','ejemplos-buscar-objetivo-solver.xlsx'],
+frm:['Ejercicio de formularios','ejercicio-formularios.xlsx'],
+mac:['Práctica de macros (05/11)','practica-macros-05-11.xlsx'],
+mcc:['Práctica de macros · versión de clase (05/11)','practica-macros-clase-05-11.xlsx'],
+mcx:['Macros · libro de ejemplos','macros-libro-de-ejemplos.xlsx'],
+cas:['Caso práctico · Stock obsoleto','caso-practico-stock-obsoleto.xlsx'],
+e1:['Escrito 1 · Envíos','escrito-1-envios.xlsx'],
+ef:['Escrito final · archivo de datos','escrito-final-datos.xlsx'],
+er:['Escrito revancha · archivo de datos','escrito-revancha-datos.xlsx'],
+rep:['Repaso · base de ventas','repaso-base-de-ventas.xlsx'],
+t0:['Tarea 0 · Lista de cotejo (13/08)','tarea-0-lista-de-cotejo-13-08.xlsx']
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1019,7 +1019,7 @@ const app=document.getElementById('app');
 const GR=[['Para empezar','#5b6b73','#eef1f2'],['Bases','#2a7f8f','#e3f1f3'],['Funciones','#c27c0e','#fdf3e1'],['Análisis de datos','#b4533c','#fbebe6'],['Automatización','#6a5aa8','#efecf8'],['Integración','#3f7d4e','#e8f3eb']];
 const GI=[0,1,1,2,2,2,2,3,3,4,4,5,5];
 const SHORT=['Tarea 0','Formato','Fórmulas','SUMA y .SI','SI, Y, O','Fechas y texto','BUSCARV','Filtros y tablas dinámicas','Hipótesis y Solver','Macros','Formularios','Caso práctico','Escritos'];
-const fileLink=f=>`<a class="dl" href="${D+f[1]}" target="_blank" rel="noopener"><span class="ic">XLSX</span><span>${esc(f[0])}</span></a>`;
+const fileLink=f=>`<a class="dl" href="${D+f[1]}" download><span class="ic">XLSX</span><span>${esc(f[0])}</span></a>`;
 function home(){
   document.title='Excel avanzado TA2';
   app.innerHTML=`
@@ -1035,7 +1035,7 @@ f:[['D2','=C2*$B$6','110'],['E3','=SI(B3>3;"Destino frecuente";"-")','Destino fr
 <h2 class="sec">Temas</h2>
 <div class="toc">${T.map((t,i)=>{const g=GR[GI[i]];return `<a href="#${t.id}" style="--c:${g[1]};--t:${g[2]}"><span class="num">${i}</span><span><small>${g[0]}</small><h3>${esc(t.t)}</h3><p>${esc(t.s)}</p></span></a>`}).join('')}</div>
 <p style="margin-top:22px"><a class="btn ghost" style="color:var(--sel)" href="#soluciones">Ver soluciones</a></p>
-<p class="note">Las planillas se descargan en formato .xlsx desde Google Drive. Las fórmulas se escriben como en Excel en español: <code>;</code> entre argumentos y coma decimal.</p>
+<p class="note">Las planillas se descargan en formato .xlsx. Las fórmulas se escriben como en Excel en español: <code>;</code> entre argumentos y coma decimal.</p>
 </div></section>`;
   pick('s'+SID,0);
 }
