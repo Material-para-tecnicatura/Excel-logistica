@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel avanzado TA2</title>
+<meta name="claude:search" content="Material de consulta de Excel avanzado para estudiantes de logística: teoría breve de cada tema con trozos de planilla que muestran fórmulas y resultados, consignas de ejercicios, planillas para descargar y una sección de soluciones con las fórmulas. Se navega por un índice de 13 temas (del 0 al 12), desde formato y fórmulas hasta BUSCARV, tablas dinámicas, Solver y macros. Parecido a una wiki o apunte de clase con aspecto de hoja de cálculo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111518);--ink:light-dark(#16201a,#e6ece8);--soft:light-dark(#4b5a51,#a9b8af);
+--g:#1f4e5f;--g2:light-dark(#e6f2f4,#16282d);--line:light-dark(#d4dbd6,#2e3a33);--hd:light-dark(#f1f3f2,#1c221e);
+--sel:#2a7f8f;--acc:#f2c14e;--cell:light-dark(#fff,#151a17);--ok:light-dark(#c6efce,#1d4a2a);--okt:light-dark(#0f5a22,#9be3ad);
+--bad:light-dark(#ffc7ce,#5a2128);--badt:light-dark(#9c0006,#ffb3bb);--yel:light-dark(#fff2b3,#4d4210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+code{background:var(--g2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+header.top{background:var(--g);color:#fff}
+header.top .band{padding-block:14px}
+header.top .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.top a{text-decoration:none;font-weight:700;font-size:18px}
+header.top small{opacity:.85;font-size:14px}
+.hero{background:var(--g);color:#fff;padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700}
+.hero p{font-size:17px;max-width:34em;margin:0 0 18px;opacity:.95}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;background:var(--acc);color:#1d1600;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero .xl{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* planilla */
+.xl{background:var(--cell);color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0 18px}
+.xl .cap{display:flex;gap:10px;align-items:center;padding:7px 10px;background:var(--hd);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.xl .cap b{color:var(--ink);font-weight:600}
+.fbar{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:14px}
+.fbar .nm{padding:7px 10px;border-right:1px solid var(--line);min-width:58px;text-align:center;font-weight:600}
+.fbar .fx{padding:7px 10px;border-right:1px solid var(--line);color:var(--soft);font-style:italic}
+.fbar .fo{padding:7px 10px;overflow-x:auto;white-space:nowrap}
+.grid{overflow-x:auto}
+.grid table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.grid th,.grid td{border:1px solid var(--line);padding:4px 9px;white-space:nowrap;height:28px}
+.grid th{background:var(--hd);color:var(--soft);font-weight:500;font-size:12.5px;text-align:center}
+.grid th.rn{width:36px}
+.grid td.h{font-weight:700;background:var(--g2)}
+.grid td.n{text-align:right;font-variant-numeric:tabular-nums}
+.grid td.sel{outline:2px solid var(--sel);outline-offset:-2px;background:light-dark(#e6f2f4,#14303a)}
+.grid th.on{background:light-dark(#cfe6ea,#1f4650);color:var(--ink)}
+.grid td.ok{background:var(--ok);color:var(--okt);font-weight:700}
+.grid td.bad{background:var(--bad);color:var(--badt)}
+.grid td.yel{background:var(--yel)}
+.grid td.dim{color:var(--soft);font-style:italic}
+.fl{display:flex;flex-wrap:wrap;gap:6px;padding:9px 10px;border-top:1px solid var(--line);background:var(--hd)}
+.fl button{font:inherit;font-size:13.5px;min-height:36px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--cell);color:var(--ink);cursor:pointer;font-family:"JetBrains Mono",monospace;text-align:left}
+.fl button[aria-pressed=true]{border-color:var(--sel);background:var(--sel);color:#fff}
+.res{padding:8px 12px;font-size:14.5px;border-top:1px solid var(--line)}
+.res b{color:var(--sel)}
+/* índice */
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.toc a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;text-decoration:none;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--cell);min-height:44px}
+.toc a:hover{border-color:var(--sel)}
+.toc .num{display:grid;place-items:center;height:44px;border:2px solid var(--sel);border-radius:4px;font-weight:700;color:var(--sel);font-family:"JetBrains Mono",monospace}
+.toc h3{margin:0 0 3px;font-size:17px;line-height:1.25}
+.toc p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.4}
+h2.sec{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 16px}
+.note{font-size:14.5px;color:var(--soft)}
+/* tema */
+.thead{background:var(--g);color:#fff}
+.thead .wrap{display:flex;flex-direction:column;gap:10px}
+.thead h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0}
+.thead p{margin:0;max-width:44em;opacity:.95}
+.crumbs{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.crumbs a{opacity:.9}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.chips a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14.5px}
+.chips a[aria-current=page]{background:var(--sel);border-color:var(--sel);color:#fff}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,4vw,48px);align-items:start}
+.body article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.15;margin:34px 0 8px}
+.body article h2:first-child{margin-top:0}
+.body article h3{font-size:19px;margin:24px 0 6px}
+.body article p,.body article li{max-width:68ch}
+.body article ul,.body article ol{padding-left:22px}
+.body article li{margin:4px 0}
+aside.files{position:sticky;top:80px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--hd)}
+aside.files h3{margin:0 0 10px;font-size:17px}
+aside.files a.dl{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 10px;border-radius:8px;background:var(--cell);border:1px solid var(--line);text-decoration:none;margin-bottom:8px;font-size:15px;line-height:1.3}
+aside.files a.dl:hover{border-color:var(--sel)}
+aside.files .ic{flex:none;width:28px;height:32px;border-radius:3px;background:var(--sel);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}aside.files{position:static}}
+.tip{border-left:4px solid var(--acc);background:light-dark(#fffbea,#2a2410);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;max-width:68ch}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:40px!important;margin:10px 0!important}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--sel);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.ex{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;background:var(--cell)}
+.ex h3{margin:0 0 4px!important}
+.ex .meta{font-size:14px;color:var(--soft);margin:0 0 8px}
+.ex ol,.ex ul{margin:6px 0}
+.sol summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style-position:outside}.sol summary .meta{font-weight:400}.sol[open] summary{margin-bottom:8px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700;color:var(--sel)}
+.tbl{overflow-x:auto;margin:12px 0}
+.tbl table{border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--hd)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="band"><div class="wrap"><a href="#inicio">Excel avanzado · TA2</a><a href="#soluciones" style="font-size:15px;font-weight:500">Soluciones</a><small>Tecnicatura en Logística · Material de consulta</small></div></div></header>
+<main id="app"><div class="band"><div class="wrap"><p>Cargando el material…</p></div></div></main>
+<footer class="band"><div class="wrap">Informática aplicada · Tecnicatura en Logística (TA2). Las fórmulas se escriben como en Excel en español: los argumentos se separan con punto y coma (;) y los decimales con coma.</div></footer>
+
+<script>
+{
+const D='https://drive.google.com/uc?export=download&id=';
+const FOLDER='https://drive.google.com/drive/folders/12YmR7SWvldlvuQujYC4zirE5Qx1uyf8A';
+const F={
+ej2:['Gestión de inventario (27/08)','1ozqeDcdg20odaIIWQPvkdTVE4E41ivqO'],
+ej3:['Stock y proveedores (03/09)','11NhUMuo2XQdi97ldn2gsWRdGHrqKIncO'],
+ej5:['Libros vendidos (01/10)','1oWaf9AT5OXXsd_q0HyJ9KrAAgIQ4hHkC'],
+ej6:['Distribuidora de alimentos (08/10)','1bcbP4uLAdM3zqeq3ww6VSoX5VxpRV5qw'],
+iva:['Ejemplo · IVA y monedas','1FyK4sF0LOYaiufuXRUlLS9eC8m0-dgpH'],
+bar:['Barraca de materiales, refuerzo (06/10)','1Wo05heMd6i07T-_-Q5EyOW4kZCk4Zt4u'],
+fil:['Filtros avanzados · Práctica','1eV0m4exl4r_Jr1hzO_cP1Ualx_SooiWh'],
+fia:['Ejemplo · Fiambrería y subtotales','1hUH3T6uP3NAHT46HrRUHyHb3W6aJxTaA'],
+td:['Ejemplos de tablas dinámicas','1QgomEZXQD9cbpJVq7lWo0qPVcwLbkRQ_'],
+hip:['Ejercicio de hipótesis','1qoNegBx9o7G2NvbiJ-Z1codAr4N84QSl'],
+bos:['Ejemplos · Buscar objetivo y Solver','1Hw7zirLcReN4SO6La3QIOJBQTrmK8T8J'],
+frm:['Ejercicio de formularios','1vExBEuYRf2JHvFRumSyxLlj99QBhgDAl'],
+mac:['Práctica de macros (05/11)','1m0mvKs8kNCzCwpq7BImiyPzcj7MaX0ey'],
+mcc:['Práctica de macros · versión de clase (05/11)','1JAB2E0obAF8LiskGKxgxFJTrgQFXJHTv'],
+mcx:['Macros · libro de ejemplos','1ht12sOwu2gqOiPF9BWQtLeWjvGQpLjtw'],
+cas:['Caso práctico · Stock obsoleto','1EOW4nI7ggL0mnHReYIM2IHeqOqMarhdS'],
+e1:['Escrito 1 · Envíos','1OBZeO01H4MFTFxmDOzgVurNszEqrmx7U'],
+ef:['Escrito final · archivo de datos','1BpPnGn9tha6cW0taTMhzs-Ix3LnYvQMD'],
+er:['Escrito revancha · archivo de datos','1SQBSdcc2qVPbIV9oYIS8oixBvClDv8Ji'],
+rep:['Repaso · base de ventas','1eDQG_IeD0lr3kCe2hFQ1aB61m9jUV_tI'],
+t0:['Tarea 0 · Lista de cotejo (13/08)','13KCRrxj1lJlsC1mBenCqmIRKdwGuPHWi']
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Planilla: o={t:título, cols:['A',..], r0:1, rows:[[celdas]], f:[[celda,fórmula,resultado]], h:1 (fila de encabezado)}
+   celda: texto | número | {v,c} con c = ok|bad|yel|dim|h */
+let SID=0;const SH={};
+function sheet(o){
+  const id='s'+(++SID);SH[id]=o;
+  const cols=o.cols||'ABCDEFGHIJ'.slice(0,Math.max(...o.rows.map(r=>r.length))).split('');
+  const r0=o.r0||1;
+  const head='<tr><th class="rn"></th>'+cols.map(c=>`<th data-c="${c}">${c}</th>`).join('')+'</tr>';
+  const body=o.rows.map((r,i)=>'<tr><th class="rn" data-r="'+(r0+i)+'">'+(r0+i)+'</th>'+cols.map((c,j)=>{
+    let v=r[j];let cl=[];
+    if(v&&typeof v==='object'){cl.push(v.c);v=v.v}
+    if(v===undefined||v===null)v='';
+    if(o.h&&i<o.h)cl.push('h');
+    if(typeof v==='number'||/^-?[\d.]+(,\d+)?( ?%)?$|^\$/.test(v))cl.push('n');
+    return `<td data-a="${c}${r0+i}" class="${cl.join(' ')}">${esc(v)}</td>`}).join('')+'</tr>').join('');
+  const f=o.f||[];
+  const fl=f.length>1?'<div class="fl">'+f.map((x,k)=>`<button type="button" data-s="${id}" data-k="${k}" aria-pressed="${k===0}">${esc(x[0])}: ${esc(x[1])}</button>`).join('')+'</div>':'';
+  const first=f[0]||['','',''];
+  return `<div class="xl" id="${id}">${o.t?`<div class="cap"><b>${esc(o.t)}</b>${o.hoja?'<span>· hoja '+esc(o.hoja)+'</span>':''}</div>`:''}
+  ${f.length?`<div class="fbar"><span class="nm">${esc(first[0])}</span><span class="fx">fx</span><span class="fo">${esc(first[1])}</span></div>`:''}
+  <div class="grid"><table>${head}${body}</table></div>${fl}
+  ${f.length?`<div class="res">Resultado en <span class="rc">${esc(first[0])}</span>: <b>${esc(first[2])}</b></div>`:''}</div>`;
+}
+function pick(id,k){
+  const o=SH[id],x=o.f[k],el=document.getElementById(id);if(!el)return;
+  el.querySelector('.nm').textContent=x[0];el.querySelector('.fo').textContent=x[1];
+  el.querySelector('.rc').textContent=x[0];el.querySelector('.res b').textContent=x[2];
+  el.querySelectorAll('td.sel,th.on').forEach(e=>e.classList.remove('sel','on'));
+  const td=el.querySelector(`td[data-a="${x[0]}"]`);if(td)td.classList.add('sel');
+  const m=x[0].match(/^([A-Z]+)(\d+)$/);
+  if(m){el.querySelector(`th[data-c="${m[1]}"]`)?.classList.add('on');el.querySelector(`th[data-r="${m[2]}"]`)?.classList.add('on')}
+  el.querySelectorAll('.fl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+}
+const P=(...f)=>f.map(k=>F[k]);
+
+/* ===================== TEMAS ===================== */
+const T=[];
+T.push({id:'formato',t:'Formato, formato condicional y validación',s:'Presentar la planilla, resaltar valores automáticamente y controlar lo que se ingresa.',files:P('ej5','ej2'),
+body:()=>`
+<h2>Formato de celdas: que la planilla se lea sola</h2>
+<p>El formato no cambia los valores, solo la forma de mostrarlos. Las herramientas están en la pestaña <b>Inicio</b>:</p>
+<ul>
+<li><b>Bordes</b> (grupo Fuente): seleccionar la tabla y elegir <i>Todos los bordes</i>.</li>
+<li><b>Color de relleno</b>: destacar la fila de títulos con un color de fondo.</li>
+<li><b>Combinar y centrar</b> (grupo Alineación): seleccionar, por ejemplo, de A1 a J1 y combinar para que el título quede centrado sobre la tabla.</li>
+<li><b>Formato de número</b>: clic derecho › <i>Formato de celdas</i> › <i>Moneda</i> o <i>Contabilidad</i>, con el símbolo <code>$</code> y 2 decimales. Para porcentajes, el botón <code>%</code>.</li>
+</ul>
+${sheet({t:'Gestión de inventario (con formato)',h:1,rows:[
+['Producto','Categoría','Precio','IVA','Precio IVA inc.'],
+['Cocoa','Comestible','$ 450,00','$ 99,00','$ 549,00'],
+['Azúcar','Comestible','$ 800,00','$ 176,00','$ 976,00'],
+['Caramelos','Golosina','$ 350,00','$ 77,00','$ 427,00'],
+['Jabón líquido','Limpieza','$ 800,00','$ 176,00','$ 976,00']]})}
+<div class="tip">El formato de moneda solo agrega el símbolo y los decimales. En la celda sigue estando el número, por eso se puede seguir calculando con él. Escribir <code>$450</code> como texto, en cambio, impide calcular.</div>
+
+<h2>Formato condicional: colores que cambian según el valor</h2>
+<p>Aplica un formato solo a las celdas que cumplen una condición, y se actualiza si el valor cambia. Ruta: <b>Inicio › Formato condicional › Reglas para resaltar celdas</b> (Mayor que, Menor que, Entre, Igual a, Texto que contiene…). Para condiciones propias: <i>Nueva regla › Utilice una fórmula</i>.</p>
+<p>Ejemplo de Libros vendidos: en la columna Precio, si el precio es <b>menor de 100</b> el fondo es verde y la letra negrita; si es <b>mayor o igual a 100</b>, el fondo es rojo claro. Se necesitan dos reglas sobre el mismo rango.</p>
+${sheet({t:'Libros vendidos · columna Precio con dos reglas',h:1,rows:[
+['Título','Precio','Regla que se cumple'],
+['MACBETH',{v:'55',c:'ok'},'Menor que 100 → verde'],
+['RIMAS Y LEYENDAS',{v:'99',c:'ok'},'Menor que 100 → verde'],
+['LA CELESTINA',{v:'100',c:'bad'},'Mayor o igual a 100 → rojo'],
+['CIEN AÑOS DE SOLEDAD',{v:'150',c:'bad'},'Mayor o igual a 100 → rojo'],
+['ROMANCERO GITANO',{v:'200',c:'bad'},'Mayor o igual a 100 → rojo']]})}
+<p>Para administrar o borrar reglas: <b>Formato condicional › Administrar reglas</b>.</p>
+
+<h2>Validación de datos: impedir errores de carga</h2>
+<p>Limita lo que se puede escribir en una celda. Ruta: <b>Datos › Validación de datos</b>. En la pestaña <i>Configuración</i> se elige qué se permite; en <i>Mensaje de error</i> se escribe el aviso que aparece si el dato no cumple.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Se necesita</th><th>Permitir</th><th>Configuración</th></tr></thead><tbody>
+<tr><td>Precio entre 10 y 1000</td><td>Decimal</td><td>Entre · mínimo 10 · máximo 1000</td></tr>
+<tr><td>Lista desplegable de géneros</td><td>Lista</td><td>Origen: <code>cuento;drama;novela;tragicomedia;lírico;poesía</code></td></tr>
+<tr><td>Fecha de edición posterior a 1900</td><td>Fecha</td><td>Mayor que · <code>31/12/1900</code></td></tr>
+<tr><td>Cantidad de envíos de 1 a 5</td><td>Número entero</td><td>Entre · mínimo 1 · máximo 5</td></tr>
+</tbody></table></div>
+<div class="tip">La lista también puede tomar sus opciones de un rango de la planilla: en Origen escribir, por ejemplo, <code>=$H$2:$H$7</code>. Así basta con cambiar el rango para actualizar la lista.</div>`,
+ex:()=>`
+<div class="ex"><h3>Libros vendidos (formato condicional y validación)</h3><p class="meta">Planilla: Libros vendidos · propuesto el 01/10/2025</p><ol>
+<li>Configurar la columna Precio para que, si el precio es menor de 100, el fondo de la celda se vea verde y la letra en negrita.</li>
+<li>Configurar la columna Precio para que, si el precio es mayor o igual a 100, el fondo de la celda se vea rojo claro.</li>
+<li>Configurar las siguientes validaciones: el precio debe ser un valor entre 10 y 1000; el género debe ser una lista desplegable con las opciones cuento, drama, novela, tragicomedia, lírico y poesía; la fecha de edición debe ser posterior a 1900.</li></ol></div>
+<div class="ex"><h3>Gestión de inventario (formato)</h3><p class="meta">Planilla: Gestión de inventario · propuesto el 27/08/2025</p><ol>
+<li>Aplicar bordes a toda la tabla.</li><li>Asignar color de fondo a la fila de títulos.</li>
+<li>Centrar el título “Gestión de Inventario” en las 10 primeras columnas.</li>
+<li>Dar formato de $ UYU con dos decimales a la columna Precio IVA incluido.</li></ol></div>
+<div class="ex"><h3>Stock y proveedores</h3><p class="meta">Planilla: Stock y proveedores · propuesto el 03/09/2025</p><ol><li>Agregar bordes, resaltar celdas y realizar ajustes de presentación a gusto.</li></ol></div>`});
+
+T.push({id:'formulas',t:'Fórmulas, IVA, descuentos y referencias',s:'Operaciones básicas, referencia absoluta con $ y nombres de celda.',files:P('iva','ej2','ej3'),
+body:()=>`
+<h2>Toda fórmula empieza con el signo =</h2>
+<p>Después del <code>=</code> se combinan números, referencias a celdas y operadores: <code>+</code> suma, <code>-</code> resta, <code>*</code> multiplicación, <code>/</code> división, <code>^</code> potencia y <code>%</code> porcentaje. Primero se resuelven potencias, después multiplicaciones y divisiones, y por último sumas y restas; los paréntesis cambian ese orden.</p>
+${sheet({t:'Ejemplo · IVA y monedas',h:1,rows:[
+['Artículo','Precio unitario','Cantidad','Subtotal','IVA','Sub + IVA'],
+['Paneles solares',1400,1,'1.400','308','1.708'],
+['Porta lámpara',60,1,'60','13,2','73,2'],
+['Tubo led',250,1,'250','55','305'],
+['Tomacorriente',120,1,'120','26,4','146,4'],
+[],
+['Porcentaje de IVA','22%']],
+f:[['D2','=B2*C2','1.400'],['E2','=D2*$B$7','308'],['F2','=D2+E2','1.708'],['E5','=D5*$B$7','26,4']]})}
+<p>Cada botón debajo de la planilla muestra una fórmula distinta. Al copiar la fórmula de E2 hacia abajo, <code>D2</code> pasa a ser <code>D3</code>, <code>D4</code>… pero <code>$B$7</code> no cambia: siempre apunta al porcentaje de IVA.</p>
+
+<h2>IVA y descuentos</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Cálculo</th><th>Fórmula</th><th>Con precio 450</th></tr></thead><tbody>
+<tr><td>IVA (22 %)</td><td><code>=H4*22%</code></td><td>99</td></tr>
+<tr><td>Precio con IVA</td><td><code>=H4+I4</code> o <code>=H4*1,22</code></td><td>549</td></tr>
+<tr><td>Descuento del 10 % sobre el precio con IVA</td><td><code>=J4*$N$1</code> (con 10% en N1)</td><td>54,9</td></tr>
+<tr><td>Precio final con descuento</td><td><code>=J4-K4</code></td><td>494,1</td></tr>
+</tbody></table></div>
+<div class="tip">Conviene escribir los porcentajes en una celda aparte (por ejemplo, IVA en B7) y referenciarla con <code>$</code>. Si el porcentaje cambia, se corrige una sola celda y toda la columna se recalcula.</div>
+
+<h2>Referencias relativas, absolutas y mixtas</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Tipo</th><th>Se escribe</th><th>Al copiar la fórmula</th></tr></thead><tbody>
+<tr><td>Relativa</td><td><code>B2</code></td><td>Cambian la columna y la fila.</td></tr>
+<tr><td>Absoluta</td><td><code>$B$7</code></td><td>No cambia nada: queda fija.</td></tr>
+<tr><td>Mixta</td><td><code>B$8</code> o <code>$B8</code></td><td>Queda fija solo la fila, o solo la columna.</td></tr>
+</tbody></table></div>
+<p>Atajo: al escribir la referencia, presionar <b>F4</b> para alternar entre <code>B7</code>, <code>$B$7</code>, <code>B$7</code> y <code>$B7</code>.</p>
+
+<h2>Conversión de moneda</h2>
+<p>Para pasar de dólares a pesos se <b>multiplica</b> por la cotización; para pasar de pesos a otra moneda se <b>divide</b> por la cotización de esa moneda.</p>
+${sheet({t:'Stock y proveedores · Precio en pesos con referencia absoluta',h:1,r0:1,cols:['A','B','G','H'],rows:[
+['Código','Descripción','Precio Unitario (USD)','Precio $'],
+['ELE001','Refrigerador 250L',450,'18.000'],
+['ELE002','Lavarropas 7kg',320,'12.800'],
+['ELE003','Microondas 20L',85,'3.400']],
+f:[['H2','=G2*$B$18','18.000'],['H3','=G3*$B$18','12.800']]})}
+<p class="note">En esa planilla, la celda B18 contiene la cotización del dólar: 40.</p>
+
+<h2>Nombres de celda</h2>
+<p>En lugar de <code>$B$18</code> se puede dar un nombre a la celda: seleccionarla, escribir el nombre en el <b>Cuadro de nombres</b> (a la izquierda de la barra de fórmulas) y presionar Enter. Los nombres no llevan espacios. Un nombre siempre funciona como referencia absoluta.</p>
+${sheet({t:'Usar un nombre en la fórmula',h:1,cols:['A','B','C'],rows:[
+['Producto','Precio USD','Precio $'],['Refrigerador',450,'18.000'],['Lavarropas',320,'12.800'],[],['dolar',40,'← celda B5 con nombre “dolar”']],
+f:[['C2','=B2*dolar','18.000']]})}
+<p>Para ver, editar o borrar nombres: <b>Fórmulas › Administrador de nombres</b>. También se puede nombrar un rango completo, por ejemplo <code>Ventas_Total</code>, y usarlo en <code>=SUMA(Ventas_Total)</code>.</p>`,
+ex:()=>`
+<div class="ex"><h3>Gestión de inventario</h3><p class="meta">Planilla: Gestión de inventario · propuesto el 27/08/2025</p><ol>
+<li>Calcular la columna IVA como el 22 % del precio.</li>
+<li>Calcular la columna Precio IVA incluido sumando Precio + IVA.</li>
+<li>Calcular la columna Descuento, aplicando un 10 % sobre el Precio IVA incluido. Usar referencia absoluta o nombre de celda para el porcentaje.</li></ol></div>
+<div class="ex"><h3>Stock y proveedores</h3><p class="meta">Planilla: Stock y proveedores · propuesto el 03/09/2025</p><ol><li>Calcular el Precio en pesos utilizando referencia absoluta a la cotización del dólar.</li></ol></div>
+<div class="ex"><h3>Ejemplo · IVA y monedas</h3><p class="meta">Planilla: Ejemplo · IVA y monedas</p><ol>
+<li>Calcular Subtotal, IVA y Subtotal + IVA de cada artículo.</li>
+<li>Expresar el Subtotal + IVA en reales (cotización en B8) y en pesos argentinos (cotización en B9), usando referencias absolutas o mixtas.</li></ol></div>
+<div class="ex"><h3>Escrito final · tasa de impuesto con nombre</h3><p class="meta">Planilla: Escrito final · archivo de datos</p><ol>
+<li>En una celda vacía (por ejemplo I1) ingresar 0,15 y nombrarla <code>Tasa_Impuesto</code>.</li>
+<li>Crear la columna Costo Final con el Costo envío incrementado en el 15 %: <code>Costo envío * (1 + Tasa_Impuesto)</code>.</li></ol></div>`});
+
+T.push({id:'estadisticas',t:'SUMA, PROMEDIO, MÁX, MÍN y funciones .SI',s:'Totales, estadísticas y conteos o sumas que dependen de una condición.',files:P('ej3','ej2','ej6','fia'),
+body:()=>`
+<h2>Funciones básicas sobre un rango</h2>
+<p>Una función se escribe <code>=NOMBRE(argumentos)</code>. Un rango se indica con la primera y la última celda separadas por dos puntos: <code>B2:B9</code>.</p>
+${sheet({t:'Stock y proveedores · Precios por proveedor',h:1,cols:['A','B','C'],rows:[
+['Código','Proveedor','Precio USD'],
+['ELE001','PROV01',450],['ELE002','PROV02',320],['ELE003','PROV01',85],['HER001','PROV03',125],
+['HER002','PROV01',180],['AUT003','PROV02',45],['INF001','PROV02',850],['INF002','PROV01',220],
+[],['Total','','2.275'],['Promedio','','284,38'],['Máximo','',850],['Mínimo','',45]],
+f:[['C11','=SUMA(C2:C9)','2.275'],['C12','=PROMEDIO(C2:C9)','284,375'],['C13','=MAX(C2:C9)','850'],['C14','=MIN(C2:C9)','45']]})}
+
+<h2>CONTAR.SI, SUMAR.SI y PROMEDIO.SI</h2>
+<p>Hacen lo mismo que contar, sumar o promediar, pero <b>solo con las filas que cumplen un criterio</b>.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Función</th><th>Sintaxis</th><th>Responde a</th></tr></thead><tbody>
+<tr><td>CONTAR.SI</td><td><code>=CONTAR.SI(rango;criterio)</code></td><td>¿Cuántos productos son de PROV01?</td></tr>
+<tr><td>SUMAR.SI</td><td><code>=SUMAR.SI(rango;criterio;rango_suma)</code></td><td>¿Cuánto suman los precios de PROV02?</td></tr>
+<tr><td>PROMEDIO.SI</td><td><code>=PROMEDIO.SI(rango;criterio;rango_promedio)</code></td><td>¿Cuál es el precio promedio de PROV01?</td></tr>
+</tbody></table></div>
+${sheet({t:'Mismos datos, con criterio',h:1,cols:['A','B','C','D','E'],rows:[
+['Código','Proveedor','Precio USD','',''],
+['ELE001','PROV01',450,'Productos de PROV01',4],['ELE002','PROV02',320,'Suma precios PROV02','1.215'],['ELE003','PROV01',85,'Promedio PROV01','233,75'],['HER001','PROV03',125,'Precios mayores a 200',3],
+['HER002','PROV01',180],['AUT003','PROV02',45],['INF001','PROV02',850],['INF002','PROV01',220]],
+f:[['E2','=CONTAR.SI(B2:B9;"PROV01")','4'],['E3','=SUMAR.SI(B2:B9;"PROV02";C2:C9)','1.215'],['E4','=PROMEDIO.SI(B2:B9;"PROV01";C2:C9)','233,75'],['E5','=CONTAR.SI(C2:C9;">200")','3']]})}
+<div class="tip">El criterio va entre comillas cuando es texto o lleva un operador: <code>"PROV01"</code>, <code>">200"</code>, <code>"&lt;&gt;Chile"</code>. Si el criterio está en una celda, se escribe sin comillas: <code>=CONTAR.SI($B$2:$B$9;G2)</code>. Con un operador y una celda se une con &amp;: <code>">"&amp;G2</code>.</div>
+
+<h2>Cuadros resumen: una fila por categoría</h2>
+<p>Para armar “productos por categoría” o “costo total por destino”, se escribe la lista de categorías en una columna aparte y se copia hacia abajo una sola fórmula con el rango fijo:</p>
+${sheet({t:'Escrito 1 · Costo total por destino',h:1,cols:['G','H','I'],rows:[
+['Destino','Cant. de registros','Costo total'],['Chile',3,'9.000'],['Colombia',4,'17.500'],['Bolivia',4,'25.500']],
+f:[['H2','=CONTAR.SI($A$2:$A$17;G2)','3'],['I2','=SUMAR.SI($A$2:$A$17;G2;$D$2:$D$17)','9.000'],['I4','=SUMAR.SI($A$2:$A$17;G4;$D$2:$D$17)','25.500']]})}
+
+<h2>Varias condiciones: .SI.CONJUNTO</h2>
+<p>Cuando hay que cumplir más de una condición a la vez se usan <code>CONTAR.SI.CONJUNTO</code> y <code>SUMAR.SI.CONJUNTO</code>. En esta última, el rango que se suma va <b>primero</b>:</p>
+<p><code>=SUMAR.SI.CONJUNTO(D2:D17;A2:A17;"Colombia";C2:C17;"&gt;2")</code> suma el costo de los envíos a Colombia con más de 2 envíos.</p>
+<p><code>=CONTAR.SI.CONJUNTO(C2:C170;"Colombia";E2:E170;"&gt;400")</code> cuenta las ventas a Colombia mayores a 400.</p>`,
+ex:()=>`
+<div class="ex"><h3>Gestión de inventario</h3><p class="meta">Planilla: Gestión de inventario · propuesto el 27/08/2025</p><ol>
+<li>Calcular el Total de la columna Precio IVA incluido y determinar el Máximo, el Mínimo y el Promedio.</li>
+<li>Crear un cuadro resumen PRODUCTOS POR CATEGORÍA que cuente cuántos productos hay en cada categoría.</li>
+<li>Contar la cantidad de productos con fecha de vencimiento posterior a 2020 y calcular la suma de precios de esos productos.</li></ol></div>
+<div class="ex"><h3>Stock y proveedores</h3><p class="meta">Planilla: Stock y proveedores · propuesto el 03/09/2025</p><ol>
+<li>Contar cuántos productos fueron suministrados por el proveedor PROV01.</li>
+<li>Sumar los precios unitarios de los productos suministrados por el proveedor PROV02.</li></ol></div>
+<div class="ex"><h3>Distribuidora de alimentos</h3><p class="meta">Planilla: Distribuidora de alimentos · propuesto el 08/10/2025</p><ol>
+<li>Hoja productos: contar la cantidad de productos por rubro.</li>
+<li>Hoja productos: hallar el promedio de los precios por rubro.</li>
+<li>Hoja gestion: hallar la cantidad de productos vendidos por día.</li></ol></div>
+<div class="ex"><h3>Fiambrería (ejemplo de práctica)</h3><p class="meta">Planilla: Ejemplo · Fiambrería y subtotales</p><ol>
+<li>Contar la cantidad de productos por rubro y hallar el promedio de los precios por rubro.</li>
+<li>Repetir el conteo en la hoja Marcas.</li>
+<li>Hoja gestion: contar la cantidad de productos vendidos discriminados por rubro y marca.</li></ol></div>`});
+
+T.push({id:'logicas',t:'SI, SI anidados, Y y O',s:'Decisiones automáticas: avisos, porcentajes y clasificaciones según condiciones.',files:P('ej3','ej5','e1'),
+body:()=>`
+<h2>La función SI elige entre dos resultados</h2>
+<p><code>=SI(prueba_lógica;valor_si_verdadero;valor_si_falso)</code></p>
+<p>La prueba compara con <code>=</code>, <code>&lt;&gt;</code> (distinto), <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> o <code>&lt;=</code>. Los textos van entre comillas; los números y las referencias, sin comillas.</p>
+${sheet({t:'Stock y proveedores · Avisos de stock',h:1,cols:['A','C','D','E','I','K'],rows:[
+['Código','Stock Actual','Stock Mínimo','Proveedor','% de impuesto','Aviso'],
+['ELE001',3,5,'PROV01','5%','COMPRAR URGENTE'],
+['ELE003',15,8,'PROV01','5%','STOCK SUFICIENTE'],
+['HER001',2,6,'PROV03','10%','COMPRAR URGENTE'],
+['HER002',12,4,'PROV01','5%','STOCK SUFICIENTE']],
+f:[['K2','=SI(C2<D2;"COMPRAR URGENTE";"STOCK SUFICIENTE")','COMPRAR URGENTE'],['K3','=SI(C3<D3;"COMPRAR URGENTE";"STOCK SUFICIENTE")','STOCK SUFICIENTE'],['I4','=SI(E4="PROV03";10%;5%)','10%']]})}
+<p>El resultado también puede ser un cálculo: <code>=SI(G2&gt;100;G2*15%;0)</code> devuelve el 15 % de descuento si el precio supera 100, y 0 si no.</p>
+
+<h2>SI anidados: tres o más casos</h2>
+<p>Cuando hay más de dos resultados posibles, en el lugar del “valor si falso” se escribe otro SI. Se evalúa en orden y se detiene en la primera condición verdadera, por eso el orden importa.</p>
+${sheet({t:'Escrito 1 · Observación según cantidad de envíos',h:1,cols:['A','C','D','F'],rows:[
+['Destino','Cantidad de envíos','Costo envío','Observación2'],
+['Argentina',3,500,'Destino frecuente'],['Colombia',1,2000,'Destino poco frecuente'],['Chile',5,2500,'Destino frecuente'],['Uruguay',2,3500,'Destino poco frecuente']],
+f:[['F2','=SI(C2<3;"Destino poco frecuente";SI(C2<8;"Destino frecuente";"Destino muy frecuente"))','Destino frecuente'],['F3','=SI(C3<3;"Destino poco frecuente";SI(C3<8;"Destino frecuente";"Destino muy frecuente"))','Destino poco frecuente']]})}
+<div class="tip">Cada SI abre un paréntesis que hay que cerrar al final: con dos SI, la fórmula termina en <code>))</code>. En versiones nuevas de Excel existe <code>SI.CONJUNTO</code>, que evita anidar: <code>=SI.CONJUNTO(C2&lt;3;"Poco frecuente";C2&lt;8;"Frecuente";VERDADERO;"Muy frecuente")</code>.</div>
+
+<h2>Y / O: varias condiciones en una misma prueba</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Función</th><th>Devuelve VERDADERO cuando…</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><code>Y(cond1;cond2)</code></td><td>se cumplen <b>todas</b> las condiciones</td><td>destino Colombia <b>y</b> 2 envíos</td></tr>
+<tr><td><code>O(cond1;cond2)</code></td><td>se cumple <b>al menos una</b></td><td>destino Chile <b>o</b> Uruguay</td></tr>
+</tbody></table></div>
+${sheet({t:'Escrito 1 · Descuentos con Y / O',h:1,cols:['A','C','D','G','H'],rows:[
+['Destino','Cantidad de envíos','Costo envío','Descuento1','Descuento2'],
+['Chile',2,1500,'150','225'],['Colombia',1,2000,'100','300'],['Uruguay',2,3500,'350','525'],['Colombia',2,6000,'300','1.200']],
+f:[['G2','=SI(O(A2="Chile";A2="Uruguay");D2*10%;D2*5%)','150'],['G3','=SI(O(A3="Chile";A3="Uruguay");D3*10%;D3*5%)','100'],['H5','=SI(Y(A5="Colombia";C5=2);D5*20%;D5*15%)','1.200'],['H3','=SI(Y(A3="Colombia";C3=2);D3*20%;D3*15%)','300']]})}
+
+<h3>Combinar SI anidados con O y con fechas</h3>
+<p>“Si el mes de salida es 2, 5 %; si es 3 o 4, 10 %; si no, 15 %”:</p>
+<p><code>=SI(MES(B2)=2;5%;SI(O(MES(B2)=3;MES(B2)=4);10%;15%))</code></p>
+<p>“Si el país es Uruguay o España, 15 %; si es Inglaterra, 10 %; el resto, 5 % del subtotal”:</p>
+<p><code>=SI(O(E2="URUGUAY";E2="ESPAÑA");G2*15%;SI(E2="INGLATERRA";G2*10%;G2*5%))</code></p>`,
+ex:()=>`
+<div class="ex"><h3>Stock y proveedores</h3><p class="meta">Planilla: Stock y proveedores · propuesto el 03/09/2025</p><ol>
+<li>Calcular el % de impuesto: si el proveedor es PROV03 el porcentaje es 10 %; para el resto, 5 %.</li>
+<li>Calcular Descuento1: si el código es INF001 tiene un 5 % de descuento sobre el Precio $; si no, un 10 %.</li>
+<li>Completar la columna Aviso: si el stock actual es menor que el stock mínimo, el aviso será COMPRAR URGENTE; si no, STOCK SUFICIENTE.</li>
+<li>Completar la columna Aviso2: si el mes de la última entrada es 8, el aviso será COMPRAR NUEVAMENTE; si no, NO COMPRAR AÚN.</li>
+<li>Crear la columna Descuento2: si el Precio Unitario (USD) es mayor de 100, aplicar un 15 % de descuento; si no, 0 %.</li></ol></div>
+<div class="ex"><h3>Libros vendidos</h3><p class="meta">Planilla: Libros vendidos · propuesto el 01/10/2025</p><ol>
+<li>Hallar la PROMO: si el año de edición del libro es anterior a 1980, tendrá un 50 % de descuento sobre el total; si no, 0.</li>
+<li>Calcular DESCUENTO: si el libro es de Uruguay o de España, 15 %; si es de Inglaterra, 10 %; para el resto, 5 % del subtotal.</li></ol></div>
+<div class="ex"><h3>Escrito 1 · Envíos</h3><p class="meta">Planilla: Escrito 1 · Envíos</p><ol>
+<li>Columna Observación: si la cantidad de envíos es mayor de 3, “Destino frecuente”; si no, “-”.</li>
+<li>Columna Observación2: menos de 3 envíos, “Destino poco frecuente”; menos de 8, “Destino frecuente”; si no, “Destino muy frecuente”.</li>
+<li>Descuento1: si el destino es Chile o Uruguay, 10 % del costo de envío; si no, 5 %.</li>
+<li>Descuento2: si el destino es Colombia y la cantidad de envíos es 2, 20 % del costo de envío; si no, 15 %.</li>
+<li>Descuento3: si el mes de la fecha de salida es 2, 5 %; si es 3 o 4, 10 %; si no, 15 %.</li></ol></div>`});
+
+T.push({id:'fechas-texto',t:'Funciones de fecha y de texto',s:'Separar fechas, unir textos y armar códigos automáticos.',files:P('ej3','ej6','e1','cas'),
+body:()=>`
+<h2>Una fecha es un número con formato</h2>
+<p>Excel guarda cada fecha como un número de días; por eso se pueden restar fechas o sumarles días. Las funciones <code>DIA</code>, <code>MES</code> y <code>AÑO</code> extraen cada parte, y <code>HOY()</code> devuelve la fecha actual.</p>
+${sheet({t:'Escrito 1 · Desglosar la fecha de salida',h:1,cols:['A','B','F','G','H'],rows:[
+['Destino','Fecha de salida','Día','Mes','Año'],
+['Argentina','03/07/2025',3,7,2025],['Ecuador','15/10/2025',15,10,2025],['Colombia','21/12/2024',21,12,2024]],
+f:[['F2','=DIA(B2)','3'],['G2','=MES(B2)','7'],['H2','=AÑO(B2)','2025']]})}
+<p>Diferencia entre fechas: <code>=F2-E2</code> da la cantidad de días entre la entrega comprometida (E2) y la real (F2). Un resultado positivo indica días de retraso.</p>
+<div class="tip">Si el resultado de una resta de fechas aparece como fecha (por ejemplo 05/01/1900), cambiar el formato de la celda a <i>General</i> o <i>Número</i>.</div>
+
+<h2>Unir textos: CONCATENAR y &amp;</h2>
+<p><code>=CONCATENAR(texto1;texto2;…)</code> y el operador <code>&amp;</code> hacen lo mismo. Los textos fijos van entre comillas, incluidos los espacios y guiones.</p>
+${sheet({t:'Códigos con texto fijo',h:1,cols:['A','B','C'],rows:[
+['Número','Código','Nombre completo'],[1,'cod1','Ana Pérez'],[2,'cod2','Luis Díaz']],
+f:[['B2','="cod"&A2','cod1'],['C2','=CONCATENAR("Ana";" ";"Pérez")','Ana Pérez']]})}
+<p>Al unir una fecha con un texto, la fecha aparece como número (45841). Para que se vea como fecha se usa <code>TEXTO</code>: <code>=TEXTO(B2;"dd/mm/aaaa")&amp;" "&amp;A2</code> da <code>03/07/2025 Argentina</code>.</p>
+
+<h2>IZQUIERDA, DERECHA y EXTRAE: tomar partes de un texto</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Función</th><th>Qué devuelve</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td><code>IZQUIERDA(texto;n)</code></td><td>los primeros n caracteres</td><td><code>=IZQUIERDA("ELE001";3)</code></td><td>ELE</td></tr>
+<tr><td><code>DERECHA(texto;n)</code></td><td>los últimos n caracteres</td><td><code>=DERECHA("PROV01";2)</code></td><td>01</td></tr>
+<tr><td><code>EXTRAE(texto;inicio;n)</code></td><td>n caracteres desde la posición inicio</td><td><code>=EXTRAE("CPDEDOABC001";3;2)</code></td><td>DE</td></tr>
+<tr><td><code>LARGO(texto)</code></td><td>cantidad de caracteres</td><td><code>=LARGO("Logística")</code></td><td>9</td></tr>
+</tbody></table></div>
+${sheet({t:'Stock y proveedores · Código automático',h:1,cols:['A','E','N'],rows:[
+['Código','Proveedor','CÓDIGO'],['ELE001','PROV01','ELE01'],['HER001','PROV03','HER03'],['INF001','PROV02','INF02']],
+f:[['N2','=IZQUIERDA(A2;3)&DERECHA(E2;2)','ELE01'],['N3','=IZQUIERDA(A3;3)&DERECHA(E3;2)','HER03']]})}
+${sheet({t:'Escrito final · Código mes-día-destino',h:1,cols:['A','B','C'],rows:[
+['Código','Destino','Fecha de salida'],['7-3-Arg','Argentina','03/07/2025'],['7-4-Chi','Chile','04/07/2025']],
+f:[['A2','=MES(C2)&"-"&DIA(C2)&"-"&IZQUIERDA(B2;3)','7-3-Arg']]})}
+<p>En el caso práctico de stock obsoleto, el código de cada producto (por ejemplo <code>CPDEDOABC001</code>) se arma uniendo las abreviaturas de unidad de negocio (CP), categoría (DE), marca (DO) y el código del artículo. Con <code>EXTRAE</code> se puede recuperar cada parte.</p>`,
+ex:()=>`
+<div class="ex"><h3>Gestión de inventario</h3><p class="meta">Planilla: Gestión de inventario · propuesto el 27/08/2025</p><ol>
+<li>Completar las columnas Día, Mes y Año a partir de la fecha de vencimiento.</li>
+<li>Completar la columna Código usando las dos primeras letras de la Categoría y las dos primeras letras del Producto.</li></ol></div>
+<div class="ex"><h3>Stock y proveedores</h3><p class="meta">Planilla: Stock y proveedores · propuesto el 03/09/2025</p><ol>
+<li>Crear una nueva columna CÓDIGO formada por las tres primeras letras del código y los dos últimos caracteres del proveedor.</li></ol></div>
+<div class="ex"><h3>Distribuidora de alimentos</h3><p class="meta">Planilla: Distribuidora de alimentos · propuesto el 08/10/2025</p><ol>
+<li>Hoja productos: en la columna A, anteponer las letras cod al número de cada celda, para que los códigos queden con el formato cod1, cod2, etc.</li></ol></div>
+<div class="ex"><h3>Escrito 1 · Envíos</h3><p class="meta">Planilla: Escrito 1 · Envíos</p><ol>
+<li>Desglosar la fecha de salida en día, mes y año, cada uno en una columna separada.</li>
+<li>Concatenar la fecha de salida con el destino del envío para obtener una cadena de texto.</li></ol></div>`});
+
+T.push({id:'buscarv',t:'BUSCARV: traer datos de otra tabla',s:'Completar columnas buscando un código en una tabla auxiliar, incluso en otra hoja.',files:P('ej5','bar','ej6'),
+body:()=>`
+<h2>Buscar un código y devolver un dato de la misma fila</h2>
+<p><code>=BUSCARV(valor_buscado;matriz_buscar_en;indicador_columnas;[ordenado])</code></p>
+<ol class="steps">
+<li><b>valor_buscado</b>: lo que se conoce, por ejemplo el número de ejemplar (A2).</li>
+<li><b>matriz_buscar_en</b>: la tabla auxiliar. El valor buscado tiene que estar en su <b>primera columna</b>. Se fija con <code>$</code>.</li>
+<li><b>indicador_columnas</b>: el número de columna de esa tabla que se quiere traer (1 es la primera).</li>
+<li><b>ordenado</b>: <code>FALSO</code> busca la coincidencia exacta. Es la opción para códigos, nombres y números de ejemplar.</li>
+</ol>
+${sheet({t:'Libros vendidos · tabla auxiliar',hoja:'Datos',h:1,cols:['A','B','C','D','E','F','G'],rows:[
+['Nro de Ejemplar','Título','Precio','Autor','Género','Fecha de edición','País'],
+[45,'MACBETH',55,'SHAKESPEARE','DRAMA','26/02/1978','INGLATERRA'],
+[67,'RIMAS Y LEYENDAS',99,'G.ADOLFO BECQUER','LIRICO','30/11/1967','ESPAÑA'],
+[120,'EL QUIJOTE DE LA MANCHA',159,'M. DE CERVANTES','NOVELA','25/12/1908','ESPAÑA'],
+[123,'MEMORIAS DE FUEGO',120,'EDUARDO GALEANO','POESIA','04/01/1984','URUGUAY'],
+[142,'LA CELESTINA',100,'FERNANDO ROJAS','TRAGICOMEDIA','23/04/1980','VENEZUELA']]})}
+${sheet({t:'Libros vendidos · completar con BUSCARV',hoja:'Libros vendidos',h:1,cols:['A','B','C','D','E'],rows:[
+['Nro de EJEMPLAR','TITULO','PRECIO','GENERO','PAIS'],
+[123,'MEMORIAS DE FUEGO',120,'POESIA','URUGUAY'],[142,'LA CELESTINA',100,'TRAGICOMEDIA','VENEZUELA'],[45,'MACBETH',55,'DRAMA','INGLATERRA']],
+f:[['B2','=BUSCARV(A2;Datos!$A$2:$G$11;2;FALSO)','MEMORIAS DE FUEGO'],['C2','=BUSCARV(A2;Datos!$A$2:$G$11;3;FALSO)','120'],['D2','=BUSCARV(A2;Datos!$A$2:$G$11;5;FALSO)','POESIA'],['E4','=BUSCARV(A4;Datos!$A$2:$G$11;7;FALSO)','INGLATERRA']]})}
+<p>Para buscar en otra hoja, se escribe el nombre de la hoja seguido de <code>!</code>: <code>Datos!$A$2:$G$11</code>. Lo más simple es empezar a escribir la fórmula, ir a la hoja Datos y seleccionar el rango con el mouse.</p>
+
+<h2>BUSCARV dentro de un cálculo</h2>
+<p>El resultado de BUSCARV se puede usar como cualquier número. En la distribuidora, el IVA y el descuento dependen del rubro, que está en la hoja rubros:</p>
+${sheet({t:'Distribuidora de alimentos · hoja rubros',hoja:'rubros',h:1,cols:['A','B','C','D'],rows:[
+['COD-RUBRO','DESC-RUBRO','IVA','% DESCUENTO'],[1,'fiambres','23%','10%'],[2,'lacteos','14%','10%'],[3,'panaderia','0%','15%']]})}
+${sheet({t:'Distribuidora de alimentos · hoja productos',hoja:'productos',h:1,cols:['B','C','D','E','F','G'],rows:[
+['DESC-PRODUCTO','COD-RUBRO','DESC-RUBRO','PRECIO','IVA','PRECIO C/IVA'],
+['jamon',1,'fiambres',430,'23%','528,9'],['leche descremada',2,'lacteos',90,'14%','102,6'],['mortadela',1,'fiambres',200,'23%','246']],
+f:[['D2','=BUSCARV(C2;rubros!$A$2:$D$4;2;FALSO)','fiambres'],['F2','=BUSCARV(C2;rubros!$A$2:$D$4;3;FALSO)','23%'],['G2','=E2*(1+F2)','528,9'],['G3','=E3+E3*BUSCARV(C3;rubros!$A$2:$D$4;3;FALSO)','102,6']]})}
+
+<h2>Búsquedas encadenadas</h2>
+<p>A veces el dato que se necesita no está en una sola tabla. En la barraca, el ajuste depende de la <b>categoría</b> de la marca, y la categoría está en otra tabla. Se busca primero la categoría y ese resultado se usa como valor buscado del segundo BUSCARV:</p>
+<p><code>=I4*(1+BUSCARV(BUSCARV(D4;TABLAS!$E$4:$H$18;2;FALSO);CATEGORIAS!$A$4:$B$8;2;FALSO))</code></p>
+<p class="note">D4 es la marca (por ejemplo HIERROSA → categoría A → ajuste 8 %). I4 es el precio por unidad de medida.</p>
+
+<h2>Errores frecuentes</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Se ve</th><th>Causa habitual</th><th>Solución</th></tr></thead><tbody>
+<tr><td><code>#N/A</code></td><td>El valor no está en la primera columna de la tabla, o hay espacios de más, o uno es número y el otro texto.</td><td>Revisar los datos. Para mostrar otro texto: <code>=SI.ERROR(BUSCARV(…);"No existe")</code>.</td></tr>
+<tr><td>Dato de otra fila</td><td>Falta <code>FALSO</code> y la tabla no está ordenada.</td><td>Agregar <code>FALSO</code> como cuarto argumento.</td></tr>
+<tr><td>Falla al copiar hacia abajo</td><td>La matriz no tiene <code>$</code> y se desplazó.</td><td>Fijarla: <code>$A$2:$G$11</code>.</td></tr>
+<tr><td><code>#¡REF!</code></td><td>El indicador de columna es mayor que la cantidad de columnas de la matriz.</td><td>Contar las columnas de la tabla seleccionada.</td></tr>
+</tbody></table></div>
+<div class="tip">Si se usa <code>VERDADERO</code> (coincidencia aproximada), la primera columna de la tabla tiene que estar <b>ordenada de menor a mayor</b>. Por eso varias consignas piden ordenar la tabla auxiliar antes de buscar.</div>`,
+ex:()=>`
+<div class="ex"><h3>Libros vendidos</h3><p class="meta">Planilla: Libros vendidos · propuesto el 01/10/2025</p><ol>
+<li>Ordenar la tabla de la hoja Datos por Nro de Ejemplar.</li>
+<li>Usando la hoja Datos y el número de ejemplar, completar las columnas TITULO, GENERO y PAIS (BUSCARV).</li>
+<li>Entre Título y Género insertar una columna para el precio y completarla con la tabla de la hoja Datos. Calcular el subtotal.</li>
+<li>Calcular TOTAL: (SUBTOTAL − DESCUENTO) por cantidad.</li></ol></div>
+<div class="ex"><h3>Barraca de materiales (refuerzo)</h3><p class="meta">Planilla: Barraca de materiales (refuerzo) · propuesto el 06/10/2025</p>
+<p>Una barraca de materiales de construcción registra parte de su administración en una planilla. En la hoja ARTICULOS, se pide:</p><ol>
+<li>Completar la columna DESCRIPCION-RUBRO; la descripción de los rubros está en una lista de la hoja TABLAS.</li>
+<li>Completar la columna CODIGO UNIDAD; los códigos de unidad están en una lista de la hoja TABLAS.</li>
+<li>Calcular DESCUENTO-1 sobre el PRECIO * UM según el porcentaje por rubro de la hoja TABLAS. Mostrar solo el importe del descuento.</li>
+<li>Completar la columna ORIGEN: el código de país de cada marca está en la hoja TABLAS y la descripción del país, en la hoja PROCEDENCIA.</li>
+<li>Calcular AJUSTE-1 sobre el PRECIO * UM: las marcas están agrupadas por categoría en TABLAS y el porcentaje de cada categoría está en CATEGORIAS. Mostrar el precio ajustado, no solo el importe del ajuste.</li>
+<li>Calcular AJUSTE2 sobre el PRECIO * UM según el país de procedencia (porcentaje en PROCEDENCIA). Los artículos uruguayos no se ajustan. Mostrar solo el importe del ajuste.</li>
+<li>Calcular DESCUENTO2 sobre el PRECIO * UM (porcentaje en TABLAS), solo para marcas de categoría E o D de procedencia argentina o uruguaya. Mostrar solo el importe del descuento.</li>
+<li>Guardar los cambios.</li></ol></div>
+<div class="ex"><h3>Distribuidora de alimentos</h3><p class="meta">Planilla: Distribuidora de alimentos · propuesto el 08/10/2025</p>
+<p><b>Hoja productos</b></p><ol>
+<li>En la columna DESC_RUBRO mostrar la descripción según la hoja rubros y el COD-RUBRO.</li>
+<li>En la columna IVA mostrar el % de IVA según la hoja rubros.</li>
+<li>Calcular PRECIO C/IVA.</li>
+<li>Calcular DESCUENTO: si el rubro es 1 o 2, 10 %; si no, 15 % (siempre sobre el precio con IVA).</li>
+<li>Calcular PRECIO UNIT. (PRECIO C/IVA − DESCUENTO).</li>
+<li>Usar formato condicional para que los precios sin IVA menores de 100 queden con fondo amarillo.</li></ol>
+<p><b>Hoja marcas</b></p><ol>
+<li>Ordenar la tabla por DESC-MARCA.</li>
+<li>Hallar %PROMO: si el producto es lácteo, 5 %; si no, 10 %. Se pueden agregar columnas calculadas con la información de la hoja rubros o usar funciones anidadas.</li></ol>
+<p><b>Hoja gestion</b></p><ol>
+<li>Completar PRECIO UNIT con los datos de la hoja productos.</li>
+<li>Hallar IMPORTE (PRECIO UNIT × CANTIDAD).</li>
+<li>Hallar COD RUBRO con los datos de la hoja marcas.</li>
+<li>Hallar DESCUENTO con los datos de la hoja rubros y el IMPORTE de cada producto.</li>
+<li>Hallar SUBTOTAL (IMPORTE − DESCUENTO).</li>
+<li>Hallar DESCRIPCIÓN-PROD con los datos de la hoja productos.</li></ol></div>`});
+
+T.push({id:'ordenar-filtrar',t:'Ordenar, filtros, subtotales y tablas dinámicas',s:'Organizar una base de datos, ver solo lo necesario y resumirla.',files:P('fil','fia','td','ej5'),
+body:()=>`
+<h2>Ordenar por uno o varios criterios</h2>
+<p>Hacer clic dentro de la tabla y usar <b>Datos › Ordenar</b>. Con <i>Agregar nivel</i> se ordena primero por un campo y, dentro de él, por otro: por ejemplo por Categoría y luego por Producto.</p>
+<div class="tip">Seleccionar una sola columna y ordenarla separa los datos de sus filas. Para evitarlo, hacer clic en una celda de la tabla (sin seleccionar la columna) o seleccionar la tabla entera.</div>
+
+<h2>Autofiltro</h2>
+<p><b>Datos › Filtro</b> agrega flechas en los encabezados. Desde cada flecha se eligen los valores a mostrar (por ejemplo, solo las novelas). Las demás filas no se borran: quedan ocultas. Para copiar el resultado a otra hoja, seleccionar lo visible, copiar y pegar en la hoja nueva.</p>
+
+<h2>Filtro avanzado: criterios escritos en la planilla</h2>
+<p>Permite condiciones más complejas y copiar el resultado a otro lugar. Primero se arma un <b>rango de criterios</b>: se copian los encabezados exactos de la tabla y debajo se escriben las condiciones.</p>
+<ul>
+<li>Condiciones en la <b>misma fila</b> se cumplen juntas (Y).</li>
+<li>Condiciones en <b>filas distintas</b> son alternativas (O).</li>
+</ul>
+${sheet({t:'Criterio Y: Pedro Noriega, Tienda A y Laptop i3',h:1,cols:['K','L','M'],rows:[['Vendedor','Tienda','Producto'],['Pedro Noriega','Tienda A','Laptop i3']]})}
+${sheet({t:'Criterio O: Tienda A o B, de Impresora o Laptop i7',h:1,cols:['K','L'],rows:[['Tienda','Producto'],['Tienda A','Impresora'],['Tienda A','Laptop i7'],['Tienda B','Impresora'],['Tienda B','Laptop i7']]})}
+${sheet({t:'Rango entre dos valores: el campo se repite',h:1,cols:['K','L','M','N'],rows:[['Precio','Precio','Fecha','Fecha'],['>=8000','<=10000','>=01/03/2019','<=31/05/2019']]})}
+<p>Para textos que empiezan con una letra se usa el comodín asterisco: <code>C*</code> muestra los vendedores cuyo nombre empieza con C.</p>
+<ol class="steps">
+<li>Hacer clic en la tabla y elegir <b>Datos › Avanzadas</b>.</li>
+<li>Rango de la lista: la tabla completa con encabezados.</li>
+<li>Rango de criterios: los encabezados y las condiciones (por ejemplo K1:M2).</li>
+<li>Para no modificar la tabla, marcar <b>Copiar a otro lugar</b> e indicar la celda destino, por ejemplo K8. Si solo se quieren algunas columnas, escribir antes esos encabezados en K8 y seleccionarlos como destino.</li>
+</ol>
+<p>Para volver a ver todo: <b>Datos › Borrar</b>.</p>
+
+<h2>Subtotales</h2>
+<p>Inserta filas con un total por grupo. Primero hay que <b>ordenar</b> por el campo que define los grupos. Luego <b>Datos › Subtotal</b>: elegir <i>Para cada cambio en</i> (por ejemplo Rubro), la función (Suma, Promedio, Cuenta) y la columna a calcular. Los botones 1, 2 y 3 de la izquierda muestran u ocultan el detalle.</p>
+${sheet({t:'Subtotal por rubro',h:1,cols:['A','B','C'],rows:[
+['Producto','Rubro','Precio'],['jamon','fiambres',430],['mortadela','fiambres',200],[{v:'',c:''},{v:'Total fiambres',c:'h'},{v:'630',c:'h'}],
+['leche entera','lacteos',20],['manteca','lacteos',40],['',{v:'Total lacteos',c:'h'},{v:'60',c:'h'}],['',{v:'Total general',c:'h'},{v:'690',c:'h'}]],
+f:[['C4','=SUBTOTALES(9;C2:C3)','630'],['C8','=SUBTOTALES(9;C2:C7)','690']]})}
+<p class="note">La función <code>SUBTOTALES(9;…)</code> suma (9 = suma, 1 = promedio, 3 = contar) e ignora otros subtotales del rango, por eso el total general no cuenta dos veces.</p>
+
+<h2>Tablas dinámicas</h2>
+<p>Resumen interactivo de una base de datos, sin escribir fórmulas. Hacer clic en la base y elegir <b>Insertar › Tabla dinámica</b>. Luego se arrastran campos a cuatro áreas:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Área</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Filas</td><td>Un renglón por cada valor</td><td>País</td></tr>
+<tr><td>Columnas</td><td>Una columna por cada valor</td><td>Producto</td></tr>
+<tr><td>Valores</td><td>Lo que se calcula</td><td>Suma de Valor, Cuenta de Cliente</td></tr>
+<tr><td>Filtros</td><td>Filtra toda la tabla</td><td>Método de pago</td></tr>
+</tbody></table></div>
+${sheet({t:'Tabla dinámica · base de ventas del repaso',h:1,cols:['A','B','C'],rows:[
+['Etiquetas de fila','Suma de Valor','Cuenta de Cliente'],['Argentina','13.950',32],['Chile','6.400',15],['Colombia','19.400',47],['España','15.500',37],['México','17.150',38],[{v:'Total general',c:'h'},{v:'72.400',c:'h'},{v:'169',c:'h'}]]})}
+<ul>
+<li>Para cambiar Suma por Promedio: clic en el campo de Valores › <i>Configuración de campo de valor</i>.</li>
+<li>Si los datos de origen cambian: clic derecho en la tabla › <b>Actualizar</b>.</li>
+<li><b>Segmentación de datos</b> (Analizar tabla dinámica › Insertar segmentación): botones para filtrar con un clic.</li>
+<li><b>Gráfico dinámico</b>: gráfico que se actualiza junto con la tabla.</li>
+</ul>`,
+ex:()=>`
+<div class="ex"><h3>Filtros avanzados · práctica con base de ventas</h3><p class="meta">Planilla: Filtros avanzados · Práctica (una hoja por ejercicio)</p><ol>
+<li>Mostrar solo el vendedor Carlos Vasquez, en la misma tabla.</li>
+<li>Mostrar el vendedor “Juan Carlos” y la Tienda A.</li>
+<li>Mostrar el vendedor Pedro Noriega, la Tienda A y el producto Laptop i3.</li>
+<li>Mostrar los datos de los años 2019 y 2020.</li>
+<li>Mostrar los datos de marzo 2019 a mayo 2019 en la celda K8, solo con las columnas Fecha, Producto y Total.</li>
+<li>Mostrar solo el vendedor José Almanares, en la misma tabla, sin la Tienda A.</li>
+<li>Mostrar solo las tiendas A y B de los productos Impresora y Laptop i7, copiando las columnas Vendedor, Tienda y Total en la celda K8.</li>
+<li>Mostrar los vendedores cuyo nombre empieza con la letra “C”, con las columnas Tienda, Vendedor y Total en la celda K8.</li>
+<li>Mostrar solo los precios entre 8000 y 10 000, con las columnas Producto y Precio en la celda K8.</li>
+<li>Mostrar los vendedores cuyo nombre empieza con “C” o con “J”, con las columnas Tienda, Vendedor y Total en la celda K8.</li></ol></div>
+<div class="ex"><h3>Libros vendidos</h3><p class="meta">Planilla: Libros vendidos · propuesto el 01/10/2025</p><ol>
+<li>Hallar la suma de los totales por género y país. Pegar esta tabla en una nueva hoja llamada Tabla1.</li>
+<li>Hallar el promedio de los descuentos por país y graficar. Pegar la tabla y el gráfico en una nueva hoja llamada Tabla2.</li>
+<li>Filtrar las filas para que se vean solo las novelas. Copiar el resultado a una nueva hoja llamada Novelas.</li></ol></div>
+<div class="ex"><h3>Gestión de inventario</h3><p class="meta">Planilla: Gestión de inventario · propuesto el 27/08/2025</p><ol><li>Ordenar por Categoría y, dentro de cada categoría, por Producto.</li></ol></div>
+<div class="ex"><h3>Fiambrería · subtotales</h3><p class="meta">Planilla: Ejemplo · Fiambrería y subtotales</p><ol>
+<li>Ordenar la hoja productos por rubro y aplicar subtotales con el promedio de precios por rubro.</li>
+<li>Hoja gestion: aplicar subtotales para contar los productos vendidos por rubro y por marca.</li></ol></div>
+<div class="ex"><h3>Tablas dinámicas · práctica</h3><p class="meta">Planilla: Ejemplos de tablas dinámicas</p><ol>
+<li>Crear una tabla dinámica con sumas y promedios por género y país.</li>
+<li>Agregar una segmentación de datos y un gráfico dinámico.</li></ol></div>`});
+
+T.push({id:'hipotesis',t:'Buscar objetivo, Solver y escenarios',s:'Calcular hacia atrás, optimizar con restricciones y comparar alternativas.',files:P('hip','bos'),
+body:()=>`
+<h2>Buscar objetivo: se conoce el resultado, falta un dato</h2>
+<p>Sirve para preguntas como “¿a qué precio hay que vender para ganar 120.000?”. Excel prueba valores en una celda hasta que la fórmula llega al resultado pedido. Ruta: <b>Datos › Análisis de hipótesis › Buscar objetivo</b>.</p>
+${sheet({t:'Buscar objetivo · beneficio por artículo',h:1,cols:['A','B','C','D'],rows:[
+['Artículo','Precio Compra','Precio Venta','Cantidad'],['A',100,180,1500],[],['Total Compra','150.000'],['Total Venta','270.000'],['Beneficios','120.000']],
+f:[['B4','=B2*D2','150.000'],['B5','=C2*D2','270.000'],['B6','=B5-B4','120.000']]})}
+<div class="tbl"><table class="stack"><thead><tr><th>Campo del cuadro</th><th>Qué poner</th><th>En el ejemplo</th></tr></thead><tbody>
+<tr><td>Definir la celda</td><td>La celda con la <b>fórmula</b> del resultado</td><td>B6 (Beneficios)</td></tr>
+<tr><td>Con el valor</td><td>El resultado deseado</td><td>90000</td></tr>
+<tr><td>Cambiando la celda</td><td>La celda con el dato que se busca (un valor, no una fórmula)</td><td>B2 (Precio Compra)</td></tr>
+</tbody></table></div>
+<p class="note">Con esos datos, Excel cambia el Precio Compra a 120: 1500 × (180 − 120) = 90.000.</p>
+<p>Otro uso: con <code>=PAGO(tasa/12;meses;-monto)</code> se calcula la cuota de un préstamo, y Buscar objetivo encuentra la tasa o el monto que dan una cuota determinada. Por ejemplo, <code>=PAGO(B3/12;180;-100000)</code> con una tasa anual de 7,02 % da una cuota de 900.</p>
+
+<h2>Solver: el mejor resultado posible con límites</h2>
+<p>Buscar objetivo cambia una sola celda. Solver cambia varias a la vez para <b>maximizar</b> o <b>minimizar</b> un resultado, respetando <b>restricciones</b>.</p>
+<p>Activarlo una vez: <b>Archivo › Opciones › Complementos › Administrar: Complementos de Excel › Ir › marcar Solver</b>. Aparece en <b>Datos › Solver</b>.</p>
+${sheet({t:'Solver · mesas y sillas',h:1,cols:['A','B','C'],rows:[
+['Descripción','Valores','Variables'],['Horas disponibles',60,''],['Madera disponible',90,''],['Horas por mesa',5,''],['Madera por mesa',10,''],['Horas por silla',3,''],['Madera por silla',5,''],['Ganancia por mesa ($)',50,''],['Ganancia por silla ($)',30,''],
+['Cantidad de mesas','',{v:'0',c:'yel'}],['Cantidad de sillas','',{v:'18',c:'yel'}],['Ganancia total','','540'],['Horas usadas','','54'],['Madera usada','','90']],
+f:[['C12','=C10*B8+C11*B9','540'],['C13','=C10*B4+C11*B6','54'],['C14','=C10*B5+C11*B7','90']]})}
+<ol class="steps">
+<li><b>Establecer objetivo</b>: C12 (ganancia total), opción <b>Máx</b>.</li>
+<li><b>Cambiando las celdas de variables</b>: C10:C11 (en amarillo).</li>
+<li><b>Sujeto a las restricciones</b>: C13 &lt;= B2 (horas), C14 &lt;= B3 (madera), C10:C11 = entero, y marcar <i>Convertir variables sin restricciones en no negativas</i>.</li>
+<li>Método: <b>Simplex LP</b>. Clic en <b>Resolver</b> y conservar la solución.</li>
+</ol>
+<p>En el problema de transporte (3 plantas, 5 almacenes) el objetivo es <b>Mín</b> del costo total; las variables son las cantidades enviadas; las restricciones son que cada almacén reciba su demanda y que ninguna planta envíe más de sus existencias.</p>
+
+<h2>Administrador de escenarios: comparar alternativas</h2>
+<p>Guarda distintos juegos de valores para las mismas celdas y muestra cómo cambia el resultado. Ruta: <b>Datos › Análisis de hipótesis › Administrador de escenarios</b>.</p>
+<ol class="steps">
+<li><b>Agregar</b>: nombre del escenario (Esc1) y celdas cambiantes (Cantidad y Precio Unidad).</li>
+<li>Escribir los valores de ese escenario. Repetir para Esc2.</li>
+<li><b>Mostrar</b> aplica un escenario a la planilla.</li>
+<li><b>Resumen</b> crea una hoja nueva que compara los escenarios usando como celda de resultado, por ejemplo, Beneficios.</li>
+</ol>`,
+ex:()=>`
+<div class="ex"><h3>Buscar objetivo 1</h3><p class="meta">Planilla: Ejercicio de hipótesis · hoja Buscar objetivo1</p><ol>
+<li>Calcular qué precio de venta haría falta para conseguir un beneficio de 120.000.</li>
+<li>Calcular a qué precio habría que comprar para obtener un beneficio de 90.000.</li></ol></div>
+<div class="ex"><h3>Buscar objetivo 2</h3><p class="meta">Planilla: Ejercicio de hipótesis · hoja Buscar objetivo2</p>
+<p>Calcular primero Total Ventas (Ventas × Precio Venta), Total Compras (Compras × Precio Compra), Total Salarios (Trabajadores × Salario) y Beneficios (Total Ventas − (Total Compras + Total Salarios)).</p><ol>
+<li>Usar Buscar objetivo para obtener un beneficio de 450.000 cambiando el Salario.</li>
+<li>Repetir cambiando el Precio Compra.</li>
+<li>Repetir cambiando el Precio Venta.</li></ol><p>Después de cada búsqueda, volver a los valores originales.</p></div>
+<div class="ex"><h3>Solver 1 · televisores y equipos de sonido</h3><p class="meta">Planilla: Ejercicio de hipótesis · hoja Solver1</p>
+<p>Un televisor necesita 5 horas de ensamble y 3 de acabado y se vende a 200; un equipo de sonido necesita 2 horas de ensamble y 4 de acabado y se vende a 150. Hay 100 horas de ensamble y 70 de acabado. Determinar cuántas unidades de cada uno producir para maximizar el ingreso.</p></div>
+<div class="ex"><h3>Solver 2 · problema de transporte</h3><p class="meta">Planilla: Ejercicio de hipótesis · hoja Solver2</p>
+<p>Una compañía envía mercancías desde tres plantas a cinco almacenes. Se puede enviar desde cualquier planta a cualquier almacén, pero enviar a mayor distancia cuesta más. Determinar las cantidades a enviar desde cada planta a cada almacén con el mínimo costo de envío, satisfaciendo la demanda sin superar las existencias de cada planta.</p></div>
+<div class="ex"><h3>Escenarios</h3><p class="meta">Planilla: Ejercicio de hipótesis · hoja Escenario1</p>
+<p>Con Total = Precio × Cantidad, Gastos = Total × 20 % y Beneficios = Total − Gastos, crear los escenarios:</p>
+<ul><li>Esc1: Cantidad 600 y 650; Precio Unidad 50 y 60.</li><li>Esc2: Cantidad 500 y 450; Precio Unidad 60 y 70.</li></ul>
+<p>Generar el resumen de escenarios.</p></div>`});
+
+T.push({id:'macros',t:'Macros con la grabadora',s:'Automatizar tareas repetitivas y asignarlas a botones.',files:P('mac','mcc','mcx'),
+body:()=>`
+<h2>Qué es una macro</h2>
+<p>Una macro es una secuencia de acciones grabada que se repite con un atajo de teclado o un botón. La grabadora de Excel registra cada clic y cada tecla y los traduce a código VBA; no hace falta programar.</p>
+
+<h2>Antes de empezar: la pestaña Programador</h2>
+<p><b>Archivo › Opciones › Personalizar cinta de opciones › marcar Programador</b>. También se puede grabar desde <b>Vista › Macros › Grabar macro</b>.</p>
+
+<h2>Grabar una macro paso a paso</h2>
+<ol class="steps">
+<li>Pensar los pasos antes de grabar: todo lo que se haga queda registrado, incluidos los errores.</li>
+<li><b>Programador › Grabar macro</b>. Escribir el nombre (sin espacios: <code>Fila_superior</code>), el método abreviado (por ejemplo Ctrl+Mayús+B) y guardar en <i>Este libro</i>.</li>
+<li>Elegir el tipo de referencia: con <b>Usar referencias relativas</b> activado, la macro actúa desde la celda seleccionada; desactivado, siempre usa las mismas celdas.</li>
+<li>Realizar las acciones.</li>
+<li><b>Detener grabación</b>.</li>
+<li>Guardar el archivo como <b>Libro de Excel habilitado para macros (.xlsm)</b>. Un .xlsx pierde las macros al guardar.</li>
+</ol>
+${sheet({t:'Macro “UTU” grabada (Programador › Visual Basic)',cols:['A'],rows:[
+['Sub UTU()'],['    ActiveCell.FormulaR1C1 = "UTU LAS PIEDRAS"'],['End Sub']]})}
+<p class="note">Así se ve el código que genera la grabadora para la macro que escribe un texto en la celda activa.</p>
+
+<h2>Asignar una macro a un botón</h2>
+<ul>
+<li><b>Programador › Insertar › Botón (control de formulario)</b>: dibujar el botón y elegir la macro en la lista.</li>
+<li>O insertar una forma (<b>Insertar › Formas</b>), clic derecho › <b>Asignar macro</b>.</li>
+</ul>
+<div class="tip">Al abrir un archivo con macros, Excel muestra una barra amarilla de advertencia de seguridad. Hay que hacer clic en <b>Habilitar contenido</b> para que las macros funcionen. Las planillas de este sitio están en formato .xlsx: las macros se graban en clase y se guarda como .xlsm.</div>
+<div class="tbl"><table class="stack"><thead><tr><th>Atajo</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Alt+F8</td><td>Ver la lista de macros y ejecutarlas</td></tr>
+<tr><td>Alt+F11</td><td>Abrir el editor de VBA para ver o corregir el código</td></tr>
+</tbody></table></div>`,
+ex:()=>`
+<div class="ex"><h3>Práctica con la grabadora de macros</h3><p class="meta">Planilla: Práctica de macros · propuesto el 05/11/2025</p><p>Elaborar las siguientes macros e insertar un botón para cada una:</p><ol>
+<li>Insertar en cualquier celda el texto “UTU LAS PIEDRAS”. Nombre: UTU. Atajo: Ctrl+I.</li>
+<li>Copiar un formato (moneda $, tamaño 12, fondo azul con borde, fuente blanca) a un rango seleccionado. Nombre: Formato. Atajo: Ctrl+F.</li>
+<li>Insertar una tabla de multiplicar. Nombre: Tabla. Atajo: Ctrl+T.</li>
+<li>Borrar la tabla de multiplicar. Nombre: Borrar. Atajo: Ctrl+Mayús+B.</li>
+<li>Insertar una fila verde (Nombre: Insertar) y otra macro que elimine la fila (Nombre: Eliminar).</li>
+<li>Aplicar filtros avanzados (Nombre: Filtro_Avanzado) y otra que quite los filtros (Nombre: Reset_Filtro_Avanzado).</li>
+<li>Insertar un registro en la parte superior de la tabla. Nombre: Fila_superior.</li>
+<li>Insertar un registro al final de la tabla. Nombre: Fila_Inferior.</li>
+<li>Crear la tabla. Nombre: Crear_Tabla.</li></ol></div>
+<div class="ex"><h3>Macros de la clase</h3><p class="meta">Planilla: Práctica de macros · versión de clase · propuesto el 05/11/2025</p><ol>
+<li>Rellenar los días de la semana desde la celda seleccionada hacia abajo.</li>
+<li>Sumar las dos celdas situadas encima de la celda seleccionada.</li>
+<li>Seleccionar una tabla (estando en su primera celda) y copiarla a una hoja nueva.</li>
+<li>Separar el campo fecha de una tabla en tres campos: día, mes y año. Antes de grabar, posicionarse en la primera fecha de la columna.</li>
+<li>Crear una tabla con el horario semanal de 8:00 a 15:00.</li></ol></div>
+<div class="ex"><h3>MACRO1 sobre la base de ventas</h3><p class="meta">Planilla: Filtros avanzados · Práctica</p><ol>
+<li>Grabar una macro llamada MACRO1 que ordene por fecha, de la más reciente a la más antigua, borre todos los fondos de las celdas y aplique un formato de tabla a elección.</li></ol></div>
+<div class="ex"><h3>Libro de ejemplos</h3><p class="meta">Planilla: Macros · libro de ejemplos</p><p>Reproducir las macros de cada hoja: limpiar una base, insertar y eliminar filas, actualizar una tabla dinámica, duplicar una ficha de cliente y filtrar una tabla. Asignar cada una a su botón.</p></div>`});
+
+T.push({id:'formularios',t:'Formularios de carga',s:'Una hoja que funciona como pantalla para guardar, buscar y editar registros.',files:P('frm'),
+body:()=>`
+<h2>La idea: una pantalla de carga y una hoja de datos</h2>
+<p>En lugar de escribir directamente en la base, se completa una hoja FORMULARIO y unos botones copian los datos a la hoja DATOS. Así cada registro queda en una fila, siempre con el mismo orden de columnas.</p>
+${sheet({t:'Hoja FORMULARIO',hoja:'FORMULARIO',cols:['A','B','C','D'],rows:[
+['FORMULARIO'],[],['ID:',{v:'7',c:'yel'},'Correo:',{v:'ana@correo.com',c:'yel'}],[],['Nombre:',{v:'Ana Pérez',c:'yel'},'Teléfono:',{v:'099 555 123',c:'yel'}],[],['Sexo:',{v:'F',c:'yel'},'Fecha:',{v:'12/03/2025',c:'yel'}]],r0:4})}
+${sheet({t:'Hoja DATOS (un registro por fila)',hoja:'DATOS',h:1,cols:['A','B','C','D','E','F'],rows:[
+['ID','NOMBRE','SEXO','CORREO','TELEFONO','FECHA'],[6,'Luis Díaz','M','luis@correo.com','099 555 456','10/03/2025'],[7,'Ana Pérez','F','ana@correo.com','099 555 123','12/03/2025']]})}
+<p class="note">Datos de ejemplo. Las celdas amarillas son las de ingreso.</p>
+
+<h2>Qué hace cada botón</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Botón</th><th>Acción que se graba</th></tr></thead><tbody>
+<tr><td>GUARDAR</td><td>Insertar una fila vacía arriba de la tabla en DATOS (debajo de los encabezados), copiar las celdas del formulario y pegarlas <i>como valores</i> en esa fila; luego limpiar el formulario.</td></tr>
+<tr><td>LIMPIAR</td><td>Borrar el contenido de las celdas amarillas.</td></tr>
+<tr><td>BUSCAR</td><td>A partir del ID escrito, traer los demás datos con <code>=BUSCARV(B4;DATOS!$A:$F;2;FALSO)</code> y fórmulas similares para cada campo.</td></tr>
+<tr><td>ACTUALIZAR</td><td>Filtrar DATOS por el ID, reemplazar la fila con los valores del formulario y quitar el filtro.</td></tr>
+<tr><td>ELIMINAR</td><td>Filtrar DATOS por el ID, eliminar esa fila y quitar el filtro.</td></tr>
+</tbody></table></div>
+<div class="tip">Conviene sumar validación de datos al formulario: lista desplegable para Sexo, fecha válida y número entero para ID. Así los errores no llegan a la base.</div>
+<p>Alternativa sin macros: con la tabla seleccionada, el comando <b>Formulario</b> (se agrega a la barra de acceso rápido desde <i>Comandos que no están en la cinta</i>) abre una ficha para cargar, buscar y eliminar registros.</p>`,
+ex:()=>`
+<div class="ex"><h3>Formulario con botones</h3><p class="meta">Planilla: Ejercicio de formularios</p><ol>
+<li>En la hoja FORMULARIO, aplicar formato a las celdas de ingreso y validación de datos a Sexo y Fecha.</li>
+<li>Grabar la macro GUARDAR, que pase los datos del formulario a una nueva fila de la hoja DATOS, y asignarla a su botón.</li>
+<li>Grabar la macro LIMPIAR, que borre las celdas de ingreso.</li>
+<li>Resolver BUSCAR, ACTUALIZAR y ELIMINAR a partir del ID ingresado.</li>
+<li>Guardar como libro habilitado para macros (.xlsm).</li></ol></div>`});
+
+T.push({id:'caso-stock',t:'Caso práctico: stock obsoleto y dashboard',s:'Integrar texto, tablas dinámicas, segmentaciones y gráficos en un tablero.',files:P('cas'),
+body:()=>`
+<h2>El problema: stock que no se mueve</h2>
+<p>El stock obsoleto inmoviliza dinero y espacio en el depósito. En el caso se clasifica cada producto en tres estados:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Estado</th><th>Significa</th></tr></thead><tbody>
+<tr><td>No moving</td><td>Sin demanda ni ventas en los últimos 6 meses.</td></tr>
+<tr><td>No forward demand</td><td>Sin demanda prevista hacia adelante.</td></tr>
+<tr><td>Slow moving</td><td>El stock alcanza para más de 6 meses de demanda.</td></tr>
+</tbody></table></div>
+
+<h2>Paso 1: preparar la base</h2>
+<p>La hoja BD trae un código ENUM que reúne cuatro datos en un solo texto. Con funciones de texto se separan y con BUSCARV se traducen las abreviaturas a nombres completos usando las tablas auxiliares de la misma hoja.</p>
+${sheet({t:'Separar el código ENUM',h:1,cols:['B','C','D','E','F'],rows:[
+['ENUM','Unidad de negocio','Categoría','Marca','Código'],['CPDEDOABC001','CP','DE','DO','ABC001'],['BBCCTRABC013','BB','CC','TR','ABC013']],
+f:[['C2','=IZQUIERDA(B2;2)','CP'],['D2','=EXTRAE(B2;3;2)','DE'],['E2','=EXTRAE(B2;5;2)','DO'],['F2','=DERECHA(B2;6)','ABC001']]})}
+<p>Luego, por ejemplo, <code>=BUSCARV(D2;$K$2:$L$7;2;FALSO)</code> convierte DE en Desodorante. Otra opción sin fórmulas: <b>Datos › Texto en columnas</b> (ancho fijo) o <b>Relleno rápido</b> (Ctrl+E), que completa la columna siguiendo un ejemplo escrito a mano.</p>
+<p>Convertir la base en tabla (<b>Insertar › Tabla</b>, o Ctrl+T) hace que las fórmulas y las tablas dinámicas se extiendan solas al agregar filas.</p>
+
+<h2>Paso 2: tablas dinámicas para cada pregunta</h2>
+<ul>
+<li>Stock en € por mes y por año (filas: Mes agrupado por meses; columnas: años).</li>
+<li>Stock por unidad de negocio y por categoría.</li>
+<li>Stock por estado (No moving, No forward demand, Slow moving).</li>
+<li>Top de productos: filtro de valores › <i>Diez mejores</i> sobre la suma de stock.</li>
+</ul>
+${sheet({t:'Tabla dinámica · stock (€) por mes, 2024',h:1,cols:['A','B'],rows:[
+['Mes','Suma de Stock (€)'],['ene','75.729,55'],['feb','90.996,55'],['mar','43.292,60'],['abr','63.029,20']]})}
+
+<h2>Paso 3: el dashboard</h2>
+<ol class="steps">
+<li>Crear un gráfico dinámico desde cada tabla (columnas para comparar, líneas para la evolución mensual, circular para la proporción por estado).</li>
+<li>Insertar <b>segmentaciones</b> por unidad de negocio, categoría y estado.</li>
+<li>Conectar cada segmentación con todas las tablas: clic derecho › <b>Conexiones de informe</b>.</li>
+<li>Llevar los gráficos y las segmentaciones a una hoja Dashboard, ocultar las líneas de cuadrícula (Vista) y alinear.</li>
+</ol>`,
+ex:()=>`
+<div class="ex"><h3>Resolución del caso práctico</h3><p class="meta">Planilla: Caso práctico · Stock obsoleto (las hojas “_Ejemplo” muestran el resultado esperado; trabajar en la hoja BD)</p><ol>
+<li>Dar formato de tabla a la base.</li>
+<li>Separar el ENUM con funciones de texto (IZQUIERDA, DERECHA, EXTRAE) y probar Texto en columnas y Relleno rápido.</li>
+<li>Completar unidad de negocio, categoría y marca con sus nombres completos.</li>
+<li>Crear tablas dinámicas por mes, por unidad de negocio, por categoría, por estado y un top de productos.</li>
+<li>Agregar segmentaciones de datos y gráficos, y armar el dashboard.</li></ol></div>`});
+
+T.push({id:'escritos',t:'Escritos y repasos',s:'Consignas de evaluación que integran todos los temas, para practicar.',files:P('e1','ef','er','rep'),
+body:()=>`
+<h2>Cómo usar esta sección</h2>
+<p>Los escritos combinan varios temas en una misma planilla. Conviene resolverlos sin mirar la teoría y, al trabarse, buscar el tema en el índice. Esta tabla muestra qué temas usa cada uno:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Escrito</th><th>Temas</th></tr></thead><tbody>
+<tr><td>Escrito 1 · Envíos</td><td>Fechas y texto, IVA, CONTAR.SI y SUMAR.SI, SI anidados, Y / O</td></tr>
+<tr><td>Escrito final</td><td>Fechas y texto, nombres de celda, SI con Y, formato condicional, filtros, validación, gráficos, BUSCARV, macros</td></tr>
+<tr><td>Escrito revancha</td><td>Ordenar, nombres de rango, referencias absolutas, texto, fechas, SI anidados, BUSCARV, filtro avanzado, tablas dinámicas, gráficos, macros</td></tr>
+<tr><td>Repaso general</td><td>Todos los anteriores sobre una base de ventas</td></tr>
+</tbody></table></div>`,
+ex:()=>`
+<div class="ex"><h3>Escrito 1 · Envíos logísticos</h3><p class="meta">Planilla: Escrito 1 · Envíos</p><ol>
+<li>Desglosar la fecha de salida en día, mes y año (cada uno en una columna separada).</li>
+<li>Concatenar la fecha de salida con el destino del envío para obtener una cadena de texto.</li>
+<li>Hallar el IVA de la columna Costo, usando el porcentaje de la celda B19.</li>
+<li>Sumar la cantidad de envíos por país.</li>
+<li>Sumar el costo de los envíos con destino a Ecuador.</li>
+<li>Mostrar el costo total por destino.</li>
+<li>Columna Observación: si la cantidad de envíos es mayor de 3, “Destino frecuente”; si no, “-”.</li>
+<li>Columna Observación2: menos de 3 envíos, “Destino poco frecuente”; menos de 8, “Destino frecuente”; si no, “Destino muy frecuente”.</li>
+<li>Descuento1: si el destino es Chile o Uruguay, 10 % del costo de envío; si no, 5 %.</li>
+<li>Descuento2: si el destino es Colombia y la cantidad de envíos es 2, 20 % del costo de envío; si no, 15 %.</li>
+<li>Descuento3: si el mes de la fecha de salida es 2, 5 %; si es 3 o 4, 10 %; si no, 15 %.</li>
+<li>Hallar el promedio de costos por mes.</li></ol></div>
+<div class="ex"><h3>Escrito final de Informática Aplicada</h3><p class="meta">Planilla: Escrito final · archivo de datos</p><ol>
+<li>En la Hoja1, desglosar la “Fecha de salida” en tres columnas nuevas: Día, Mes y Año.</li>
+<li>Insertar una nueva columna A con el título Código. Concatenar el mes, “-”, el día, “-” y las 3 primeras letras del destino (ejemplo: 8-2-Arg).</li>
+<li>Columna Observación: si la “Cantidad de envíos” es mayor de 3, “Destino frecuente”; si no, “-”.</li>
+<li>En una celda vacía (por ejemplo I1) ingresar 0,15 y nombrarla Tasa_Impuesto. Crear la columna Costo Final: Costo envío × (1 + Tasa_Impuesto), usando la celda nombrada.</li>
+<li>Columna Prioridad: si el Peso es mayor a 400 y el Costo envío mayor a 5000, “Alta Plus”; si solo el Peso es mayor a 400, “Alta”; si el Peso está entre 100 y 400 (incluidos), “Media”; en otro caso, “Baja”.</li>
+<li>Columna Cumple Criterio: “Verdadero” si el destino es “Bolivia” y el Costo envío es mayor de 5000; si no, “Falso”.</li>
+<li>Formato condicional: resaltar con relleno rojo claro los costos de envío mayores a 1000.</li>
+<li>Filtrar los envíos con destino a Argentina y pegar el resultado en la Hoja2.</li>
+<li>Validación en Cantidad de envíos: números enteros de 1 a 5 (ambos incluidos).</li>
+<li>Agregar una hoja llamada Tablas. Sumar el costo de los envíos por país y crear un gráfico de columnas con el costo total por destino.</li>
+<li>En la Hoja2, calcular el Costo envío promedio de todos los envíos de la Hoja1, con una fórmula que haga referencia a la Hoja1.</li>
+<li>En la Hoja2, armar una pequeña tabla de búsqueda: una celda para ingresar la Fecha de salida y otra que muestre el Peso correspondiente con BUSCARV.</li>
+<li>Grabar una macro llamada FORMATO que seleccione la columna A (Código), le aplique fondo gris claro y centre el texto. Ejecutarla.</li></ol></div>
+<div class="ex"><h3>Escrito revancha · Logisur S.A.</h3><p class="meta">Planilla: Escrito revancha · archivo de datos</p>
+<p>El área de Planificación y Control Logístico de una distribuidora de productos de consumo masivo necesita analizar niveles de stock por depósito, pedidos de clientes, tiempos de entrega y clasificación de clientes y productos.</p><ol>
+<li>Ordenar los pedidos por Fecha_Pedido y, dentro de la misma fecha, por Depósito.</li>
+<li>En la hoja “Productos”, asignar un nombre de rango al listado completo.</li>
+<li>En “Pedidos”, crear la columna Importe (Cantidad × Precio_Unitario, tomado de “Productos”), con referencias absolutas donde corresponda.</li>
+<li>En “Clientes”, crear Nombre_Completo uniendo nombre y apellido, y Código_Cliente con las tres primeras letras del apellido y los dos últimos dígitos del ID_Cliente.</li>
+<li>En “Pedidos”, agregar Días_de_Retardo (Fecha_Entrega_Real − Fecha_Entrega_Comprometida) y una columna con el mes de Fecha_Pedido.</li>
+<li>Agregar Estado_Entrega: “En término” (retardo ≤ 0), “Con demora grave” (retardo &gt; 3), “Con demora leve” (otros casos).</li>
+<li>Agregar Tipo_Cliente, obtenido de “Clientes” a partir del ID_Cliente.</li>
+<li>Aplicar un filtro avanzado para mostrar los pedidos con Tipo_Cliente = Mayorista, Cantidad &gt; 50 y un mes específico (por ejemplo, 5).</li>
+<li>En una hoja “Resumen Logístico”, mostrar el total de unidades enviadas por depósito (Centro, Norte, Sur) y el importe total facturado por categoría de producto.</li>
+<li>Crear una tabla dinámica con el total de unidades y el importe por Depósito y por Mes, y otra con el importe por Tipo_Cliente y Categoría.</li>
+<li>Desde una tabla dinámica, generar un gráfico de columnas con el importe por depósito y un gráfico de líneas con la evolución mensual de las cantidades.</li>
+<li>Grabar una macro llamada Limpiar_Filtros que quite todos los filtros de la hoja “Pedidos”.</li></ol></div>
+<div class="ex"><h3>Repaso general · base de ventas</h3><p class="meta">Planilla: Repaso · base de ventas (Fecha, Cliente, País, Producto, Valor, Método de pago)</p><ol>
+<li>En una hoja “Análisis”: total de ventas, fecha actual con HOY() y su año, mes y día en celdas separadas. Nombrar el rango de la columna Valor como “Ventas_Total”.</li>
+<li>Funciones de texto: concatenar cliente y país (“Cliente - País”), las 3 primeras letras del producto con IZQUIERDA y los 2 últimos caracteres del método de pago con DERECHA.</li>
+<li>Calcular: cantidad de ventas a Colombia, cantidad de ventas del “Producto A”, suma de ventas con “Tarjeta de crédito”, suma de ventas en México y cantidad de transacciones mayores a 400.</li>
+<li>Columna “Categoría de Venta”: “Venta Alta” si el valor es mayor a 500, “Venta Media” entre 300 y 500, “Venta Baja” si es menor a 300. Columna “Comisión”: 10 %, 7 % y 5 % según la categoría.</li>
+<li>Columna “Venta Prioritaria”: “SÍ” cuando el país es Colombia o México y el valor es mayor a 400; si no, “NO”. Columna “Revisión Requerida”: “REVISAR” cuando el pago es “Transferencia bancaria” y el valor es mayor a 550.</li>
+<li>En una hoja “Productos”, armar la tabla: Producto A, Electrónica, 25 %; Producto B, Hogar, 20 %; Producto C, Oficina, 15 %; Producto D, Tecnología, 30 %. Agregar con BUSCARV las columnas Categoría y Margen en la hoja principal.</li>
+<li>Nombrar los rangos Lista_Clientes, Lista_Paises y Lista_Productos y usarlos en al menos 3 fórmulas.</li>
+<li>En una hoja “Nueva_Venta”, armar un formulario simple con validación: lista de países, lista de productos (A, B, C, D), lista de métodos de pago y valor entre 100 y 1000.</li>
+<li>Formato condicional en la hoja principal: verde para ventas mayores a 500, amarillo entre 300 y 500, rojo menores a 300 y azul en las filas de España.</li>
+<li>Tabla dinámica con País en filas, Producto en columnas y suma de ventas y cantidad de transacciones. Gráficos: circular por país, de barras por producto y de líneas por fecha.</li>
+<li>Filtro avanzado: ventas de Colombia y Argentina mayores a 400. Hoja “Resumen_Países” con total, cantidad de transacciones y ticket promedio de cada país, con fórmulas que referencien la hoja principal.</li>
+<li>Grabar una macro que ordene por País (A-Z) y por Valor (mayor a menor), ponga en negrita los encabezados y ajuste el ancho de las columnas. Asignarla a un botón “Formatear Datos”.</li></ol></div>`});
+
+T.unshift({id:'tarea-0',t:'Tarea 0: herramientas digitales',s:'Correo con adjunto, carpeta compartida en Drive y búsqueda de un artículo.',files:P('t0'),
+body:()=>`
+<h2>Qué se evalúa</h2>
+<p>La Tarea 0 es un diagnóstico de herramientas básicas que se usan durante todo el curso para entregar trabajos: correo electrónico, Google Drive y búsqueda de información.</p>
+<h2>Cómo compartir una carpeta con enlace</h2>
+<ol class="steps">
+<li>En Google Drive: <b>Nuevo › Carpeta</b> y escribir el nombre con el formato pedido.</li>
+<li>Clic derecho en la carpeta › <b>Compartir</b>.</li>
+<li>En “Acceso general”, cambiar <i>Restringido</i> por <b>Cualquier persona con el enlace</b>, con rol <b>Lector</b>.</li>
+<li><b>Copiar vínculo</b> y pegarlo donde se pida (por ejemplo, al final del correo).</li>
+</ol>
+<h2>Citar la fuente de un artículo</h2>
+<p>Al copiar texto de una página web, se pega la dirección (URL) completa del sitio al final del documento, copiada desde la barra de direcciones del navegador.</p>`,
+ex:()=>`
+<div class="ex"><h3>Tarea 0 · lista de cotejo</h3><p class="meta">Planilla: Tarea 0 · Lista de cotejo · propuesto el 13/08/2025</p><ol>
+<li>Enviar un correo con todos los datos solicitados: nombre, edad, ciudad y trabajo u horas.</li>
+<li>Adjuntar una imagen buscada en internet (máximo 2 MB).</li>
+<li>Crear una carpeta en Google Drive con el nombre: 13-8-TA2-Apellido-Nombre.</li>
+<li>Buscar un artículo sobre logística y copiar los 10 primeros renglones en un documento.</li>
+<li>Pegar la URL del sitio web al final del documento.</li>
+<li>Compartir la carpeta en modo “lector” para quienes tengan el enlace.</li>
+<li>Pegar el enlace de la carpeta al final del correo.</li></ol></div>`});
+
+/* ===================== SOLUCIONES ===================== */
+const S=(t,m,rows,extra)=>`<details class="ex sol"><summary><span><b>${esc(t)}</b><br><span class="meta">${esc(m)}</span></span></summary>
+${rows&&rows.length?`<div class="tbl"><table class="stack"><thead><tr><th>Celda</th><th>Qué calcula</th><th>Fórmula</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td></tr>`).join('')}</tbody></table></div>`:''}${extra||''}</details>`;
+const SOL=[
+['Formato, formato condicional y validación',()=>
+S('Libros vendidos · formato condicional y validación','Hoja Libros vendidos, columna C (Precio)',[],`<ol>
+<li>Seleccionar C2:C21 › Inicio › Formato condicional › Reglas para resaltar celdas › <b>Es menor que</b> › 100 › Formato personalizado: relleno verde y negrita.</li>
+<li>Con el mismo rango: Nueva regla › <i>Aplicar formato únicamente a las celdas que contengan</i> › Valor de la celda › <b>mayor o igual que</b> › 100 › relleno rojo claro.</li>
+<li>Datos › Validación de datos sobre C2:C21: Permitir <b>Decimal</b>, entre 10 y 1000.</li>
+<li>Sobre la columna Género: Permitir <b>Lista</b>, Origen <code>cuento;drama;novela;tragicomedia;lírico;poesía</code>.</li>
+<li>Sobre la columna de fecha de edición: Permitir <b>Fecha</b>, mayor que <code>31/12/1900</code>.</li></ol>`)+
+S('Gestión de inventario · formato','Hoja 1',[],`<ol><li>Seleccionar A3:K22 › Inicio › Bordes › Todos los bordes.</li><li>Seleccionar la fila 3 › Color de relleno.</li><li>Seleccionar A1:J1 › Combinar y centrar.</li><li>Seleccionar J4:J18 › clic derecho › Formato de celdas › Moneda › símbolo $U (o $), 2 decimales.</li></ol>`)],
+['Fórmulas y referencias',()=>
+S('Gestión de inventario · IVA y descuentos','Datos en las filas 4 a 18. Se supone el 10 % de descuento escrito en N1.',[
+['I4','IVA (22 %)','=H4*22%'],['J4','Precio IVA incluido','=H4+I4'],['K4','Descuento 10 %','=J4*$N$1']])+
+S('Stock y proveedores · precio en pesos','La cotización del dólar está en B18.',[['H2','Precio en pesos','=G2*$B$18']])+
+S('Ejemplo · IVA y monedas','IVA en B7, real en B8, peso argentino en B9.',[
+['D2','Subtotal','=B2*C2'],['E2','IVA','=D2*$B$7'],['F2','Subtotal + IVA','=D2+E2'],['G2','En reales','=F2/$B$8'],['H2','En pesos argentinos','=F2/$B$9']])+
+S('Escrito final · tasa con nombre','Celda I1 (u otra vacía) con 0,15 y nombre Tasa_Impuesto.',[['Costo Final','Costo con impuesto','=E2*(1+Tasa_Impuesto)']],'<p class="note">E2 es el Costo envío una vez insertada la columna Código en A.</p>')],
+['SUMA, PROMEDIO y funciones .SI',()=>
+S('Gestión de inventario · estadísticas y resúmenes','Datos en las filas 4 a 18.',[
+['J19','Total','=SUMA(J4:J18)'],['J20','Máximo','=MAX(J4:J18)'],['J21','Mínimo','=MIN(J4:J18)'],['J22','Promedio','=PROMEDIO(J4:J18)'],
+['Cuadro resumen','Productos por categoría (categoría escrita en M4)','=CONTAR.SI($G$4:$G$18;M4)'],
+['—','Productos que vencen después de 2020','=CONTAR.SI($F$4:$F$18;">2020")'],['—','Suma de precios de esos productos','=SUMAR.SI($F$4:$F$18;">2020";$H$4:$H$18)']])+
+S('Stock y proveedores · conteo y suma por proveedor','Datos en las filas 2 a 16.',[
+['—','Productos de PROV01','=CONTAR.SI(E2:E16;"PROV01")'],['—','Suma de precios de PROV02','=SUMAR.SI(E2:E16;"PROV02";G2:G16)']])+
+S('Distribuidora de alimentos · por rubro y por día','Hoja productos (filas 2 a 24) y hoja gestion (filas 2 a 47). Rubro o fecha escritos en L2.',[
+['—','Cantidad de productos por rubro','=CONTAR.SI($C$2:$C$24;L2)'],['—','Promedio de precios por rubro','=PROMEDIO.SI($C$2:$C$24;L2;$E$2:$E$24)'],['—','Cantidad vendida por día (hoja gestion)','=SUMAR.SI($A$2:$A$47;L2;$D$2:$D$47)']])],
+['SI, SI anidados, Y y O',()=>
+S('Stock y proveedores · avisos y descuentos','Datos en las filas 2 a 16.',[
+['I2','% de impuesto','=SI(E2="PROV03";10%;5%)'],['J2','Descuento1','=SI(A2="INF001";H2*5%;H2*10%)'],['K2','Aviso','=SI(C2<D2;"COMPRAR URGENTE";"STOCK SUFICIENTE")'],
+['L2','Aviso2','=SI(MES(F2)=8;"COMPRAR NUEVAMENTE";"NO COMPRAR AÚN")'],['M2','Descuento2','=SI(G2>100;G2*15%;0)']])+
+S('Libros vendidos · promo y descuento','Hoja Libros vendidos. G = SUBTOTAL, I = TOTAL.',[
+['H2','Descuento por país','=SI(O(E2="URUGUAY";E2="ESPAÑA");G2*15%;SI(E2="INGLATERRA";G2*10%;G2*5%))'],
+['J2','Promo (edición anterior a 1980)','=SI(AÑO(BUSCARV(A2;Datos!$A$2:$G$11;6;FALSO))<1980;I2*50%;0)']])+
+S('Escrito 1 · observaciones y descuentos','Datos en las filas 2 a 17. G = Mes.',[
+['K2','Observación','=SI(C2>3;"Destino frecuente";"-")'],['L2','Observación2','=SI(C2<3;"Destino poco frecuente";SI(C2<8;"Destino frecuente";"Destino muy frecuente"))'],
+['M2','Descuento1','=SI(O(A2="Chile";A2="Uruguay");D2*10%;D2*5%)'],['N2','Descuento2','=SI(Y(A2="Colombia";C2=2);D2*20%;D2*15%)'],['O2','Descuento3','=D2*SI(G2=2;5%;SI(O(G2=3;G2=4);10%;15%))']])],
+['Funciones de fecha y de texto',()=>
+S('Gestión de inventario · fecha y código','Datos en las filas 4 a 18.',[
+['D4','Día','=DIA(C4)'],['E4','Mes','=MES(C4)'],['F4','Año','=AÑO(C4)'],['A4','Código (Co + Co)','=IZQUIERDA(G4;2)&IZQUIERDA(B4;2)']],
+'<p class="note">Si DIA devuelve #¡VALOR!, la fecha está guardada como texto: convertirla con Datos › Texto en columnas › Fecha DMA, o reescribirla como 01/08/2025.</p>')+
+S('Stock y proveedores · código','',[['N2','Tres letras del código + dos últimos caracteres del proveedor','=IZQUIERDA(A2;3)&DERECHA(E2;2)']])+
+S('Distribuidora de alimentos · anteponer “cod”','Hoja productos',[['Columna auxiliar J2','cod + número','="cod"&A2']],'<p>Copiar J2:J24, pegar sobre A2:A24 con <b>Pegado especial › Valores</b> y borrar la columna auxiliar. Una fórmula no puede usar su propia celda.</p>')+
+S('Escrito 1 · desglose y concatenación','',[['F2','Día','=DIA(B2)'],['G2','Mes','=MES(B2)'],['H2','Año','=AÑO(B2)'],['I2','Fecha + destino','=TEXTO(B2;"dd/mm/aaaa")&" "&A2']])],
+['BUSCARV',()=>
+S('Libros vendidos','Hoja Libros vendidos; tabla en Datos!A2:G11.',[
+['B2','Título','=BUSCARV(A2;Datos!$A$2:$G$11;2;FALSO)'],['C2','Precio','=BUSCARV(A2;Datos!$A$2:$G$11;3;FALSO)'],['D2','Género','=BUSCARV(A2;Datos!$A$2:$G$11;5;FALSO)'],['E2','País','=BUSCARV(A2;Datos!$A$2:$G$11;7;FALSO)'],
+['G2','Subtotal','=C2*F2'],['I2','Total','=G2-H2']],'<p class="note">El subtotal ya incluye la cantidad, por eso el total es subtotal menos descuento.</p>')+
+S('Barraca de materiales (refuerzo)','Hoja ARTICULOS, datos desde la fila 4. D = marca, E = rubro, H = unidad, I = precio * UM.',[
+['F4','Descripción del rubro','=BUSCARV(E4;TABLAS!$A$4:$C$7;2;FALSO)'],
+['G4','Código de unidad (tabla horizontal)','=BUSCARH(H4;TABLAS!$K$3:$N$4;2;FALSO)'],
+['K4','Descuento-1 (importe)','=I4*BUSCARV(E4;TABLAS!$A$4:$C$7;3;FALSO)'],
+['L4','Origen','=BUSCARV(BUSCARV(D4;TABLAS!$E$4:$H$18;3;FALSO);PROCEDENCIA!$A$4:$C$6;2;FALSO)'],
+['M4','Ajuste-1 (precio ajustado)','=I4*(1+BUSCARV(BUSCARV(D4;TABLAS!$E$4:$H$18;2;FALSO);CATEGORIAS!$A$4:$B$8;2;FALSO))'],
+['N4','Ajuste-2 (importe)','=SI(L4="URUGUAY";0;I4*BUSCARV(L4;PROCEDENCIA!$B$4:$C$6;2;FALSO))'],
+['O4','Descuento-2 (importe)','=SI(Y(O(BUSCARV(D4;TABLAS!$E$4:$H$18;2;FALSO)="D";BUSCARV(D4;TABLAS!$E$4:$H$18;2;FALSO)="E");O(L4="ARGENTINA";L4="URUGUAY"));I4*BUSCARV(D4;TABLAS!$E$4:$H$18;4;FALSO);0)']],
+'<p class="note">Los códigos de unidad están en una tabla horizontal (fila 3: nombres, fila 4: códigos), por eso se usa <code>BUSCARH</code>, que busca en la primera fila en lugar de la primera columna.</p>')+
+S('Distribuidora de alimentos','Rubros en rubros!A2:D4; marcas en marcas!A2:D19; productos en productos!A2:I24 (con códigos “cod…”).',[
+['productos D2','Descripción del rubro','=BUSCARV(C2;rubros!$A$2:$D$4;2;FALSO)'],['productos F2','% IVA','=BUSCARV(C2;rubros!$A$2:$D$4;3;FALSO)'],['productos G2','Precio con IVA','=E2*(1+F2)'],
+['productos H2','Descuento','=SI(O(C2=1;C2=2);G2*10%;G2*15%)'],['productos I2','Precio unitario','=G2-H2'],
+['marcas D2','% promo (lácteos = rubro 2)','=SI(C2=2;5%;10%)'],
+['gestion E2','Precio unitario','=BUSCARV("cod"&B2;productos!$A$2:$I$24;9;FALSO)'],['gestion F2','Importe','=E2*D2'],
+['gestion G2','Código de rubro','=BUSCARV("m"&C2;marcas!$A$2:$C$19;3;FALSO)'],['gestion H2','Descuento','=F2*BUSCARV(G2;rubros!$A$2:$D$4;4;FALSO)'],
+['gestion I2','Subtotal','=F2-H2'],['gestion J2','Descripción del producto','=BUSCARV("cod"&B2;productos!$A$2:$B$24;2;FALSO)']],
+'<p class="note">En la hoja gestion los códigos son números (21, 17), mientras que en productos quedan como “cod21” y en marcas como “m17”. Por eso se arma el texto buscado con <code>"cod"&amp;B2</code> y <code>"m"&amp;C2</code>.</p>')],
+['Ordenar, filtros, subtotales y tablas dinámicas',()=>
+S('Filtros avanzados · rangos de criterios','Cada hoja de la práctica. Escribir los encabezados exactamente como en la tabla.',[],`<div class="tbl"><table class="stack"><thead><tr><th>Ej.</th><th>Rango de criterios</th><th>Destino</th></tr></thead><tbody>
+<tr><td>1</td><td>Vendedor: <code>Carlos Vasquez</code></td><td>Filtrar en el lugar</td></tr>
+<tr><td>2</td><td>Vendedor: <code>Juan Carlos</code> · Tienda: <code>Tienda A</code> (misma fila)</td><td>Filtrar en el lugar</td></tr>
+<tr><td>3</td><td>Vendedor: <code>Pedro Noriega</code> · Tienda: <code>Tienda A</code> · Producto: <code>Laptop i3</code></td><td>Filtrar en el lugar</td></tr>
+<tr><td>4</td><td>Año: <code>2019</code> en una fila y <code>2020</code> en la de abajo</td><td>Filtrar en el lugar</td></tr>
+<tr><td>5</td><td>Fecha: <code>&gt;=01/03/2019</code> · Fecha: <code>&lt;=31/05/2019</code> (dos columnas Fecha)</td><td>K8 con encabezados Fecha, Producto, Total</td></tr>
+<tr><td>6</td><td>Vendedor: <code>José Almanares</code> · Tienda: <code>&lt;&gt;Tienda A</code></td><td>Filtrar en el lugar</td></tr>
+<tr><td>7</td><td>Cuatro filas: Tienda A/Impresora*, Tienda A/Laptop i7, Tienda B/Impresora*, Tienda B/Laptop i7</td><td>K8 con Vendedor, Tienda, Total</td></tr>
+<tr><td>8</td><td>Vendedor: <code>C*</code></td><td>K8 con Tienda, Vendedor, Total</td></tr>
+<tr><td>9</td><td>Precio: <code>&gt;=8000</code> · Precio: <code>&lt;=10000</code></td><td>K8 con Producto, Precio</td></tr>
+<tr><td>10</td><td>Vendedor: <code>C*</code> en una fila y <code>J*</code> en la de abajo</td><td>K8 con Tienda, Vendedor, Total</td></tr>
+</tbody></table></div><p class="note">En los datos, “Impresora ” tiene un espacio al final; con <code>Impresora*</code> se encuentra igual.</p>`)+
+S('Libros vendidos · tablas y filtro','',[],`<ol><li><b>Tabla1</b>: tabla dinámica con Género en Filas, País en Columnas y Suma de TOTAL en Valores. Copiarla a una hoja nueva llamada Tabla1.</li>
+<li><b>Tabla2</b>: País en Filas y DESCUENTO en Valores, cambiado a <i>Promedio</i>. Insertar un gráfico de columnas y llevar ambos a la hoja Tabla2.</li>
+<li><b>Novelas</b>: Datos › Filtro, en Género dejar solo NOVELA, copiar lo visible y pegarlo en una hoja nueva llamada Novelas.</li></ol>`)+
+S('Gestión de inventario · ordenar','',[],'<p>Clic dentro de la tabla › Datos › Ordenar › Ordenar por <b>Categoría</b> (A a Z) › Agregar nivel › Luego por <b>Producto</b> (A a Z).</p>')],
+['Buscar objetivo, Solver y escenarios',()=>
+S('Buscar objetivo 1','Beneficios en B6 = B5 − B4.',[],`<ol><li>Precio de venta para un beneficio de 120.000: Definir la celda B6, con el valor 120000, cambiando C2 → <b>180</b>.</li>
+<li>Precio de compra para un beneficio de 90.000: Definir la celda B17 (Beneficios del segundo bloque), con el valor 90000, cambiando B13 → <b>120</b>.</li></ol>`)+
+S('Buscar objetivo 2','Total Ventas 5.500.000, Total Compras 1.185.000, Total Salarios 3.900.000: Beneficios iniciales 415.000.',[
+['B4','Total Ventas','=A2*C2'],['B5','Total Compras','=B2*D2'],['B6','Total Salarios','=E2*F2'],['B8','Beneficios','=B4-(B5+B6)']],
+`<ul><li>Cambiando el Salario: <b>128.833,33</b></li><li>Cambiando el Precio Compra: <b>145,57</b></li><li>Cambiando el Precio Venta: <b>221,40</b></li></ul>`)+
+S('Solver 1 · televisores y equipos de sonido','',[
+['Ensamble usado','5 h por TV + 2 h por equipo','=B2*D8+B3*D9'],['Acabado usado','3 h por TV + 4 h por equipo','=C2*D8+C3*D9'],['D11','Ingreso','=SUMAPRODUCTO(D2:D3;D8:D9)']],
+`<p>Objetivo D11 <b>Máx</b>; cambiando D8:D9; restricciones: ensamble usado &lt;= 100, acabado usado &lt;= 70, D8:D9 enteros. Resultado: <b>18 televisores y 4 equipos de sonido</b>, ingreso de <b>4.200</b>.</p>
+<p class="note">En la planilla, las restricciones de las filas 15 y 16 suman las horas por unidad; hay que reemplazarlas por las horas usadas (multiplicadas por las cantidades), como en la tabla de arriba.</p>`)+
+S('Solver 2 · transporte','Variables C3:G5; costo total en I14.',[],`<p>Objetivo I14 <b>Mín</b>; cambiando C3:G5; restricciones: C6:G6 = C7:G7 (demanda), H3:H5 &lt;= B11:B13 (existencias), C3:G5 &gt;= 0. Costo mínimo: <b>3.200</b>. Una distribución óptima:</p>
+<div class="tbl"><table><thead><tr><th>Planta</th><th>Toledo</th><th>Cuenca</th><th>Zaragoza</th><th>Teruel</th><th>Tarragona</th></tr></thead><tbody>
+<tr><td>Barcelona</td><td>0</td><td>0</td><td>80</td><td>0</td><td>220</td></tr><tr><td>Valencia</td><td>0</td><td>0</td><td>100</td><td>160</td><td>0</td></tr><tr><td>Madrid</td><td>180</td><td>80</td><td>20</td><td>0</td><td>0</td></tr></tbody></table></div>`)+
+S('Escenarios','',[],`<ol><li>Datos › Análisis de hipótesis › Administrador de escenarios › Agregar: nombre <b>Esc1</b>, celdas cambiantes B2:C3. Valores 600, 650, 50, 60.</li>
+<li>Agregar <b>Esc2</b> con las mismas celdas: 500, 450, 60, 70.</li><li>Resumen › celdas de resultado B6:C6 (Beneficios).</li></ol>`)],
+['Macros',()=>
+S('Práctica de macros · cómo grabar cada una','Activar Usar referencias relativas cuando la macro debe actuar desde la celda seleccionada.',[],`<div class="tbl"><table class="stack"><thead><tr><th>Macro</th><th>Pasos a grabar</th></tr></thead><tbody>
+<tr><td>UTU (Ctrl+I)</td><td>Con referencias relativas: escribir UTU LAS PIEDRAS y Enter.</td></tr>
+<tr><td>Formato (Ctrl+F)</td><td>Con un rango seleccionado: formato Moneda, tamaño 12, relleno azul, todos los bordes, fuente blanca.</td></tr>
+<tr><td>Tabla (Ctrl+T)</td><td>Escribir la tabla de multiplicar (por ejemplo en A1:B10 con =A1*$D$1) y darle formato.</td></tr>
+<tr><td>Borrar (Ctrl+Mayús+B)</td><td>Seleccionar el rango de la tabla › Inicio › Borrar › Borrar todo.</td></tr>
+<tr><td>Insertar / Eliminar</td><td>Clic derecho en el número de fila › Insertar › relleno verde. / Clic derecho › Eliminar.</td></tr>
+<tr><td>Filtro_Avanzado / Reset</td><td>Datos › Avanzadas con el rango de criterios. / Datos › Borrar.</td></tr>
+<tr><td>Fila_superior / Fila_Inferior</td><td>Insertar una fila bajo los encabezados. / Ctrl+↓ desde el encabezado, bajar una fila.</td></tr>
+<tr><td>Crear_Tabla</td><td>Clic en los datos › Insertar › Tabla (Ctrl+T) › Aceptar.</td></tr></tbody></table></div>
+<p>Insertar un botón por macro desde Programador › Insertar › Botón y guardar como .xlsm.</p>`)+
+S('Escrito final · macro FORMATO','',[],'<ol><li>Programador › Grabar macro › nombre FORMATO.</li><li>Clic en la letra de la columna A › Inicio › relleno gris claro › Centrar.</li><li>Detener grabación.</li></ol>')+
+S('Escrito revancha · macro Limpiar_Filtros','',[],'<ol><li>Aplicar algún filtro en Pedidos para que el comando esté disponible.</li><li>Grabar macro Limpiar_Filtros › Datos › Borrar › Detener grabación.</li></ol>')],
+['Escritos y repasos',()=>
+S('Escrito 1 · resúmenes','Datos en las filas 2 a 17; IVA en B19; destino en la columna Q del cuadro resumen.',[
+['J2','IVA','=D2*$B$19'],['R2','Envíos por país','=SUMAR.SI($A$2:$A$17;Q2;$C$2:$C$17)'],['—','Costo a Ecuador','=SUMAR.SI(A2:A17;"Ecuador";D2:D17)'],
+['S2','Costo total por destino','=SUMAR.SI($A$2:$A$17;Q2;$D$2:$D$17)'],['—','Promedio de costos del mes 7','=PROMEDIO.SI($G$2:$G$17;7;$D$2:$D$17)']],'<p class="note">Las demás columnas del Escrito 1 están en las secciones de SI y de fechas, más arriba.</p>')+
+S('Escrito final','Con la columna Código insertada: B Destino, C Fecha, D Cantidad, E Costo, F Peso. Datos en las filas 2 a 18.',[
+['H2 / I2 / J2','Día, mes y año','=DIA(C2) · =MES(C2) · =AÑO(C2)'],['A2','Código','=MES(C2)&"-"&DIA(C2)&"-"&IZQUIERDA(B2;3)'],
+['G2','Observación','=SI(D2>3;"Destino frecuente";"-")'],['K2','Costo final','=E2*(1+Tasa_Impuesto)'],
+['L2','Prioridad','=SI(Y(F2>400;E2>5000);"Alta Plus";SI(F2>400;"Alta";SI(F2>=100;"Media";"Baja")))'],
+['M2','Cumple criterio','=SI(Y(B2="Bolivia";E2>5000);"Verdadero";"Falso")'],
+['Tablas','Costo por destino','=SUMAR.SI(\'Hoja 1\'!$B$2:$B$18;A2;\'Hoja 1\'!$E$2:$E$18)'],
+['Hoja2','Costo promedio','=PROMEDIO(\'Hoja 1\'!E2:E18)'],['Hoja2','Peso según fecha (fecha en B2)','=BUSCARV(B2;\'Hoja 1\'!$C$2:$F$18;4;FALSO)']],
+'<p class="note">Formato condicional: Mayor que 1000 con relleno rojo claro. Validación: Número entero entre 1 y 5.</p>')+
+S('Escrito revancha','Clientes A2:E13, Productos A2:E11 (nombre de rango Lista_Productos), Pedidos A2:H31.',[
+['Pedidos I2','Importe','=E2*BUSCARV(D2;Lista_Productos;4;FALSO)'],['Clientes F2','Nombre completo','=B2&" "&C2'],['Clientes G2','Código de cliente','=IZQUIERDA(C2;3)&DERECHA(A2;2)'],
+['Pedidos J2','Días de retardo','=H2-G2'],['Pedidos K2','Mes del pedido','=MES(B2)'],['Pedidos L2','Estado de entrega','=SI(J2<=0;"En término";SI(J2>3;"Con demora grave";"Con demora leve"))'],
+['Pedidos M2','Tipo de cliente','=BUSCARV(C2;Clientes!$A$2:$D$13;4;FALSO)'],['Pedidos N2','Categoría (auxiliar)','=BUSCARV(D2;Lista_Productos;3;FALSO)'],
+['Resumen','Unidades por depósito','=SUMAR.SI(Pedidos!$F$2:$F$31;"Centro";Pedidos!$E$2:$E$31)'],['Resumen','Importe por categoría','=SUMAR.SI(Pedidos!$N$2:$N$31;"Bebidas";Pedidos!$I$2:$I$31)']],
+'<p>Filtro avanzado, criterios en una misma fila: Tipo_Cliente <code>Mayorista</code> · Cantidad <code>&gt;50</code> · Mes <code>5</code> (los encabezados deben coincidir con los de la tabla).</p>')+
+S('Repaso general','Hoja 1: A Fecha, B Cliente, C País, D Producto, E Valor, F Método de pago; filas 2 a 170.',[
+['—','Ventas a Colombia','=CONTAR.SI(C2:C170;"Colombia")'],['—','Ventas del Producto A','=CONTAR.SI(D2:D170;"Producto A")'],['—','Suma con tarjeta de crédito','=SUMAR.SI(F2:F170;"Tarjeta de crédito";E2:E170)'],
+['—','Suma en México','=SUMAR.SI(C2:C170;"México";E2:E170)'],['—','Transacciones mayores a 400','=CONTAR.SI(E2:E170;">400")'],
+['G2','Categoría de venta','=SI(E2>500;"Venta Alta";SI(E2>=300;"Venta Media";"Venta Baja"))'],['H2','Comisión','=E2*SI(G2="Venta Alta";10%;SI(G2="Venta Media";7%;5%))'],
+['I2','Venta prioritaria','=SI(Y(O(C2="Colombia";C2="México");E2>400);"SÍ";"NO")'],['J2','Revisión requerida','=SI(Y(F2="Transferencia bancaria";E2>550);"REVISAR";"")'],
+['K2','Categoría del producto','=BUSCARV(D2;Productos!$A$2:$C$5;2;FALSO)'],['L2','Margen','=BUSCARV(D2;Productos!$A$2:$C$5;3;FALSO)'],
+['Análisis','Cliente - País','=B2&" - "&C2'],['Resumen_Países','Ticket promedio','=PROMEDIO.SI(\'Hoja 1\'!$C$2:$C$170;A2;\'Hoja 1\'!$E$2:$E$170)']],
+'<p class="note">Formato condicional de toda la fila para España: seleccionar A2:F170 › Nueva regla › Utilice una fórmula › <code>=$C2="España"</code> › relleno azul.</p>')]
+];
+function solutions(){
+  document.title='Soluciones · Excel TA2';
+  app.innerHTML=`<section class="thead band"><div class="wrap"><div class="crumbs"><a href="#inicio">Índice</a></div>
+<h1>Soluciones</h1><p>Primero intentar cada ejercicio en la planilla. Cada solución está cerrada: se abre tocando su título. Hay más de una forma correcta de resolver muchos puntos; aquí se muestra una.</p></div></section>
+<section class="band"><div class="wrap">${SOL.map(s=>`<h2 class="sec" style="margin-top:28px">${esc(s[0])}</h2>${s[1]()}`).join('')}</div></section>`;
+}
+
+/* ===================== VISTAS ===================== */
+const app=document.getElementById('app');
+const fileLink=f=>`<a class="dl" href="${D+f[1]}" target="_blank" rel="noopener"><span class="ic">XLSX</span><span>${esc(f[0])}</span></a>`;
+function home(){
+  document.title='Excel avanzado TA2';
+  app.innerHTML=`
+<section class="hero band"><div class="wrap">
+<div><h1>Excel avanzado para logística</h1>
+<p>Teoría breve de cada tema con ejemplos de planilla, las consignas de los ejercicios del curso y las planillas para descargar. Cada ejemplo muestra la fórmula escrita y su resultado.</p>
+<p><a class="btn" href="#tarea-0">Empezar por el tema 0</a> <a class="btn ghost" href="${FOLDER}" target="_blank" rel="noopener">Todas las planillas</a></p></div>
+<div>${sheet({t:'Así se leen los ejemplos: tocar cada fórmula',h:1,cols:['A','B','C','D','E'],rows:[
+['Destino','Envíos','Costo','IVA','Observación'],['Argentina',3,500,'110','-'],['Chile',5,2500,'550','Destino frecuente'],['Uruguay',2,3500,'770','-'],[],['IVA','22%','','Total','6.500']],
+f:[['D2','=C2*$B$6','110'],['E3','=SI(B3>3;"Destino frecuente";"-")','Destino frecuente'],['E6','=SUMA(C2:C4)','6.500']]})}</div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2 class="sec">Temas</h2>
+<div class="toc">${T.map((t,i)=>`<a href="#${t.id}"><span class="num">${i}</span><span><h3>${esc(t.t)}</h3><p>${esc(t.s)}</p></span></a>`).join('')}</div>
+<p style="margin-top:22px"><a class="btn ghost" style="color:var(--sel)" href="#soluciones">Ver soluciones</a></p>
+<p class="note">Las planillas se descargan en formato .xlsx desde Google Drive. Las fórmulas se escriben como en Excel en español: <code>;</code> entre argumentos y coma decimal.</p>
+</div></section>`;
+  pick('s'+SID,0);
+}
+function topic(i){
+  const t=T[i];document.title=t.t+' · Excel TA2';
+  SID=SID;const before=SID;
+  const body=t.body(),ex=t.ex();
+  app.innerHTML=`
+<section class="thead band"><div class="wrap">
+<div class="crumbs"><a href="#inicio">Índice</a><span>Tema ${i} de ${T.length-1}</span></div>
+<h1>${esc(t.t)}</h1><p>${esc(t.s)}</p></div></section>
+<nav class="chips" aria-label="Temas">${T.map((x,k)=>`<a href="#${x.id}" ${k===i?'aria-current="page"':''}>${k}. ${esc(x.t.split(':')[0].split(',')[0])}</a>`).join('')}</nav>
+<section class="band"><div class="wrap body">
+<article>${body}<h2 id="ejercicios">Ejercicios</h2>${ex}
+<div class="pager">${i>0?`<a href="#${T[i-1].id}">← ${esc(T[i-1].t)}</a>`:'<span></span>'}${i<T.length-1?`<a href="#${T[i+1].id}">${esc(T[i+1].t)} →</a>`:''}</div></article>
+<aside class="files"><h3>Planillas de este tema</h3>${t.files.map(fileLink).join('')}
+<a class="dl" href="${FOLDER}" target="_blank" rel="noopener"><span class="ic" style="background:var(--soft)">▤</span><span>Carpeta con todas las planillas</span></a>
+<p class="note" style="margin:6px 0 0"><a href="#ejercicios">Ir a los ejercicios</a> · <a href="#soluciones">Ver soluciones</a></p></aside>
+</div></section>`;
+  for(let k=before+1;k<=SID;k++)if(SH['s'+k].f&&SH['s'+k].f.length)pick('s'+k,0);
+  const cur=app.querySelector('.chips [aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+}
+function route(){
+  const h=location.hash.slice(1);const i=T.findIndex(t=>t.id===h);
+  if(i>=0)topic(i);else if(h==='soluciones')solutions();else home();
+  window.scrollTo(0,0);
+}
+app.addEventListener('click',e=>{const b=e.target.closest('.fl button');if(b)pick(b.dataset.s,+b.dataset.k)});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
