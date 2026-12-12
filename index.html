@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#111518);--ink:light-dark(#16201a,#e6ece8);--soft:light-dark(#4b5a51,#a9b8af);
 --g:#1f4e5f;--g2:light-dark(#e6f2f4,#16282d);--line:light-dark(#d4dbd6,#2e3a33);--hd:light-dark(#f1f3f2,#1c221e);
 --sel:#2a7f8f;--acc:#f2c14e;--cell:light-dark(#fff,#151a17);--ok:light-dark(#c6efce,#1d4a2a);--okt:light-dark(#0f5a22,#9be3ad);
 --bad:light-dark(#ffc7ce,#5a2128);--badt:light-dark(#9c0006,#ffb3bb);--yel:light-dark(#fff2b3,#4d4210)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
@@ -78,8 +78,8 @@ h2.sec{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 16px}
 .thead p{margin:0;max-width:44em;opacity:.95}
 .crumbs{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
 .crumbs a{opacity:.9}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-.chips a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--hd)}
+.chips a{min-height:40px;background:var(--cell);display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14.5px}
 .chips a[aria-current=page]{background:var(--sel);border-color:var(--sel);color:#fff}
 .body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,4vw,48px);align-items:start}
 .body article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.15;margin:34px 0 8px}
@@ -1016,6 +1016,7 @@ function solutions(){
 
 /* ===================== VISTAS ===================== */
 const app=document.getElementById('app');
+const SHORT=['Tarea 0','Formato','Fórmulas','SUMA y .SI','SI, Y, O','Fechas y texto','BUSCARV','Filtros y tablas dinámicas','Hipótesis y Solver','Macros','Formularios','Caso práctico','Escritos'];
 const fileLink=f=>`<a class="dl" href="${D+f[1]}" target="_blank" rel="noopener"><span class="ic">XLSX</span><span>${esc(f[0])}</span></a>`;
 function home(){
   document.title='Excel avanzado TA2';
@@ -1044,7 +1045,7 @@ function topic(i){
 <section class="thead band"><div class="wrap">
 <div class="crumbs"><a href="#inicio">Índice</a><span>Tema ${i} de ${T.length-1}</span></div>
 <h1>${esc(t.t)}</h1><p>${esc(t.s)}</p></div></section>
-<nav class="chips" aria-label="Temas">${T.map((x,k)=>`<a href="#${x.id}" ${k===i?'aria-current="page"':''}>${k}. ${esc(x.t.split(':')[0].split(',')[0])}</a>`).join('')}</nav>
+<nav class="chips" aria-label="Temas">${T.map((x,k)=>`<a href="#${x.id}" ${k===i?'aria-current="page"':''}>${k}. ${esc(SHORT[k])}</a>`).join('')}</nav>
 <section class="band"><div class="wrap body">
 <article>${body}<h2 id="ejercicios">Ejercicios</h2>${ex}
 <div class="pager">${i>0?`<a href="#${T[i-1].id}">← ${esc(T[i-1].t)}</a>`:'<span></span>'}${i<T.length-1?`<a href="#${T[i+1].id}">${esc(T[i+1].t)} →</a>`:''}</div></article>
@@ -1053,7 +1054,7 @@ function topic(i){
 <p class="note" style="margin:6px 0 0"><a href="#ejercicios">Ir a los ejercicios</a> · <a href="#soluciones">Ver soluciones</a></p></aside>
 </div></section>`;
   for(let k=before+1;k<=SID;k++)if(SH['s'+k].f&&SH['s'+k].f.length)pick('s'+k,0);
-  const cur=app.querySelector('.chips [aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+  
 }
 function route(){
   const h=location.hash.slice(1);const i=T.findIndex(t=>t.id===h);
