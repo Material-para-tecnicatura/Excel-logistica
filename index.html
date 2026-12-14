@@ -110,6 +110,7 @@ aside.files .ic{flex:none;width:28px;height:32px;border-radius:3px;background:va
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 .tbl th{background:var(--hd)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.lic{text-align:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.lic img{border:0;vertical-align:middle}.lic p{margin:8px 0 0;color:var(--g)}.cc{display:inline-block;background:#3a3a3a;color:#fff;font:700 12px/1 sans-serif;padding:7px 10px;border-radius:4px;letter-spacing:.5px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -117,7 +118,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 <body>
 <header class="top"><div class="band"><div class="wrap"><a href="#inicio">Excel avanzado · TA2</a><a href="#soluciones" style="font-size:15px;font-weight:500">Soluciones</a><small>Tecnicatura en Logística · Material de consulta</small></div></div></header>
 <main id="app"><div class="band"><div class="wrap"><p>Cargando el material…</p></div></div></main>
-<footer class="band"><div class="wrap">Informática aplicada · Tecnicatura en Logística (TA2). Las fórmulas se escriben como en Excel en español: los argumentos se separan con punto y coma (;) y los decimales con coma.</div></footer>
+<footer class="band"><div class="wrap">Informática aplicada · Tecnicatura en Logística (TA2). Las fórmulas se escriben como en Excel en español: los argumentos se separan con punto y coma (;) y los decimales con coma.<div class="lic"><a rel="license noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank"><img alt="Licencia Creative Commons BY-SA 4.0" width="88" height="31" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png"></a><p><b>Prof. Elizabeth Izquierdo con asistencia de Claude</b></p></div></div></footer>
 
 <script>
 {
@@ -368,7 +369,19 @@ ${sheet({t:'Escrito 1 · Observación según cantidad de envíos',h:1,cols:['A',
 ['Destino','Cantidad de envíos','Costo envío','Observación2'],
 ['Argentina',3,500,'Destino frecuente'],['Colombia',1,2000,'Destino poco frecuente'],['Chile',5,2500,'Destino frecuente'],['Uruguay',2,3500,'Destino poco frecuente']],
 f:[['F2','=SI(C2<3;"Destino poco frecuente";SI(C2<8;"Destino frecuente";"Destino muy frecuente"))','Destino frecuente'],['F3','=SI(C3<3;"Destino poco frecuente";SI(C3<8;"Destino frecuente";"Destino muy frecuente"))','Destino poco frecuente']]})}
-<div class="tip">Cada SI abre un paréntesis que hay que cerrar al final: con dos SI, la fórmula termina en <code>))</code>. En versiones nuevas de Excel existe <code>SI.CONJUNTO</code>, que evita anidar: <code>=SI.CONJUNTO(C2&lt;3;"Poco frecuente";C2&lt;8;"Frecuente";VERDADERO;"Muy frecuente")</code>.</div>
+<div class="tip">Cada SI abre un paréntesis que hay que cerrar al final: con dos SI, la fórmula termina en <code>))</code>; con tres, en <code>)))</code>.</div>
+<h3>Alternativa sin anidar: SI.CONJUNTO</h3>
+<p>En Excel 2019 y Microsoft 365 existe <code>SI.CONJUNTO</code>, que evalúa varias condiciones en orden sin escribir un SI dentro de otro.</p>
+<p><code>=SI.CONJUNTO(prueba1;valor1;prueba2;valor2;…;VERDADERO;valor_si_ninguna)</code></p>
+<ul>
+<li>Los argumentos van de a pares: primero una condición y después el resultado que se muestra si esa condición se cumple.</li>
+<li>Devuelve el valor de la <b>primera</b> condición verdadera, igual que los SI anidados; por eso el orden de las condiciones importa.</li>
+<li>No tiene un argumento “si no”. Para indicar el caso por defecto se agrega al final el par <code>VERDADERO;valor</code>: como VERDADERO siempre se cumple, funciona como “en cualquier otro caso”. Sin ese par, si ninguna condición se cumple, el resultado es el error <code>#N/D</code>.</li>
+<li>En versiones anteriores a Excel 2019 la función no existe y aparece el error <code>#¿NOMBRE?</code>: en ese caso se usan SI anidados.</li>
+</ul>
+${sheet({t:'Escrito 1 · la misma Observación2 con SI.CONJUNTO',h:1,cols:['A','C','F'],rows:[
+['Destino','Cantidad de envíos','Observación2'],['Argentina',3,'Destino frecuente'],['Colombia',1,'Destino poco frecuente'],['Bolivia',9,'Destino muy frecuente']],
+f:[['F2','=SI.CONJUNTO(C2<3;"Destino poco frecuente";C2<8;"Destino frecuente";VERDADERO;"Destino muy frecuente")','Destino frecuente'],['F4','=SI.CONJUNTO(C4<3;"Destino poco frecuente";C4<8;"Destino frecuente";VERDADERO;"Destino muy frecuente")','Destino muy frecuente']]})}
 
 <h2>Y / O: varias condiciones en una misma prueba</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Función</th><th>Devuelve VERDADERO cuando…</th><th>Ejemplo</th></tr></thead><tbody>
@@ -485,7 +498,7 @@ f:[['D2','=BUSCARV(C2;rubros!$A$2:$D$4;2;FALSO)','fiambres'],['F2','=BUSCARV(C2;
 
 <h2>Errores frecuentes</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Se ve</th><th>Causa habitual</th><th>Solución</th></tr></thead><tbody>
-<tr><td><code>#N/A</code></td><td>El valor no está en la primera columna de la tabla, o hay espacios de más, o uno es número y el otro texto.</td><td>Revisar los datos. Para mostrar otro texto: <code>=SI.ERROR(BUSCARV(…);"No existe")</code>.</td></tr>
+<tr><td><code>#N/D</code></td><td>El valor no está en la primera columna de la tabla, o hay espacios de más, o uno es número y el otro texto.</td><td>Revisar los datos. Para mostrar otro texto: <code>=SI.ERROR(BUSCARV(…);"No existe")</code>.</td></tr>
 <tr><td>Dato de otra fila</td><td>Falta <code>FALSO</code> y la tabla no está ordenada.</td><td>Agregar <code>FALSO</code> como cuarto argumento.</td></tr>
 <tr><td>Falla al copiar hacia abajo</td><td>La matriz no tiene <code>$</code> y se desplazó.</td><td>Fijarla: <code>$A$2:$G$11</code>.</td></tr>
 <tr><td><code>#¡REF!</code></td><td>El indicador de columna es mayor que la cantidad de columnas de la matriz.</td><td>Contar las columnas de la tabla seleccionada.</td></tr>
@@ -1011,7 +1024,8 @@ function solutions(){
   document.title='Soluciones · Excel TA2';
   app.innerHTML=`<section class="thead band"><div class="wrap"><div class="crumbs"><a href="#inicio">Índice</a></div>
 <h1>Soluciones</h1><p>Primero intentar cada ejercicio en la planilla. Cada solución está cerrada: se abre tocando su título. Hay más de una forma correcta de resolver muchos puntos; aquí se muestra una.</p></div></section>
-<section class="band"><div class="wrap">${SOL.map(s=>`<h2 class="sec" style="margin-top:28px">${esc(s[0])}</h2>${s[1]()}`).join('')}</div></section>`;
+<section class="band"><div class="wrap">${SOL.map(s=>`<h2 class="sec" style="margin-top:28px">${esc(s[0])}</h2><div class="grp">${s[1]()}</div>`).join('')}</div></section>`;
+  app.querySelectorAll('.grp').forEach(g=>sortBy(g,'details',e=>e.querySelector('b').textContent));
 }
 
 /* ===================== VISTAS ===================== */
@@ -1020,6 +1034,10 @@ const GR=[['Para empezar','#5b6b73','#eef1f2'],['Bases','#2a7f8f','#e3f1f3'],['F
 const GI=[0,1,1,2,2,2,2,3,3,4,4,5,5];
 const SHORT=['Tarea 0','Formato','Fórmulas','SUMA y .SI','SI, Y, O','Fechas y texto','BUSCARV','Filtros y tablas dinámicas','Hipótesis y Solver','Macros','Formularios','Caso práctico','Escritos'];
 const fileLink=f=>`<a class="dl" href="${D+f[1]}" download><span class="ic">XLSX</span><span>${esc(f[0])}</span></a>`;
+const DT={'Tarea 0':'2025-08-13','Gestión de inventario':'2025-08-27','Stock y proveedores':'2025-09-03','Libros vendidos':'2025-10-01','Barraca de materiales':'2025-10-06','Distribuidora de alimentos':'2025-10-08','Práctica de macros':'2025-11-05','Macros de la clase':'2025-11-05'};
+const dkey=t=>{for(const k in DT)if(t.startsWith(k))return DT[k];return '9999'};
+function sortBy(parent,sel,titleOf){const els=[...parent.querySelectorAll(':scope > '+sel)];if(els.length<2)return;const anchor=els[els.length-1].nextSibling;
+els.map((e,i)=>[dkey(titleOf(e)),i,e]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]).forEach(x=>parent.insertBefore(x[2],anchor))}
 function home(){
   document.title='Excel avanzado TA2';
   app.innerHTML=`
@@ -1056,6 +1074,8 @@ function topic(i){
 <p class="note" style="margin:6px 0 0"><a href="#ejercicios">Ir a los ejercicios</a> · <a href="#soluciones">Ver soluciones</a></p></aside>
 </div></section>`;
   for(let k=before+1;k<=SID;k++)if(SH['s'+k].f&&SH['s'+k].f.length)pick('s'+k,0);
+  sortBy(app.querySelector('article'),'.ex',e=>(e.querySelector('.meta')?.textContent||'').replace(/^Planilla: /,''));
+  sortBy(app.querySelector('aside.files'),'a.dl:not(:last-of-type)',e=>e.textContent.replace('XLSX',''));
   
 }
 function route(){
